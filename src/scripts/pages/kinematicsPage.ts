@@ -10,7 +10,7 @@ import type { Point2D, Point3D } from '../core/types.ts';
 
 export const kinematicsDrawings = {
 // ==============================================================================
-// svg2_1 — Point P(x(t), y(t), z(t)) and its path
+// svg2_2_1 — Point P(x(t), y(t), z(t)) and its path
 // ==============================================================================
     "svg2_2_1": (svg: SVGElement) => {
         // Configure SVG
@@ -57,5 +57,50 @@ export const kinematicsDrawings = {
         ];
 
         space.drawSmoothPath(Points, "green");
+    },
+
+    // ==============================================================================
+    // svg2_3_1 — Trajectory r(t) and displacement vector Δr
+    // ==============================================================================
+    "svg2_3_1": (svg: SVGElement) => {
+        // Configure SVG
+        svg.setAttribute("viewBox", "0 0 400 400");
+        svg.setAttribute("width", "400");
+        svg.setAttribute("height", "400");
+    
+        // Create Euclidean space
+        const space = new EuclideanSpace(svg, [0, 0, 0], 10);
+        space.drawAxes();
+    
+        // Parametric trajectory r(t)
+        function r(t: number): Point3D {
+            const x = 4 - t / 10;
+            const y = t * 2;
+            const z = 20 - (t * t) / 5;
+            return [x, y, z];
+        }
+    
+        // Generate points along the trajectory
+        const numberOfPoints = 20;
+        const t0 = 0;
+        const tf = 10;
+        const step = (tf - t0) / (numberOfPoints - 1);
+    
+        const points: Point3D[] = [];
+        for (let i = 0; i < numberOfPoints; i++) {
+            const t = t0 + i * step;
+            points.push(r(t));
+        }
+    
+        // Displacement vector Δr = r(6) - r(1)
+        const deltar = math.subtract(r(6), r(1));
+    
+        // Draw r(1), r(6), and Δr
+        space.drawVector([0, 0, 0], r(1), "r1", { strokeColor: "blue" });
+        space.drawVector([0, 0, 0], r(6), "r2", { strokeColor: "blue" });
+        space.drawVector(r(1), deltar, "r2 - r1", { strokeColor: "green" }, { corner: "righttop" });
+    
+        // Draw the trajectory
+        space.drawPath(points, "green");
     }
 };
