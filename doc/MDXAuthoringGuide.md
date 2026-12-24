@@ -355,9 +355,13 @@ $ A = \pi r^2 =$ {area.toFixed(2)} $\text{ m}^2 $
 ### 5.2. Contextual Linking in Solutions
 When writing the solution for an exercise, explicitly reference the theoretical concepts explained earlier in the document that are being applied. Use internal links to the corresponding sections (anchors) to reinforce learning.
 
-**Example:**
+For links to another page in the same language folder, use a relative path to that page and include the section anchor. This preserves the language-specific route; avoid root-relative paths such as `/vectors/`, which may point to a non-existent page.
+
+**Examples:**
 ```md
 On the other hand, the speed of the boat $\vec v_b$ can be expressed as a [sum of vectors](#3-sum-of-vectors-graphical-method):
+
+To describe the particle's position, we first choose a [coordinate system](./vectors/#4-sistema-de-coordenadas-cartesianas).
 ```
 
 ## 6. Navigation
