@@ -22,7 +22,7 @@ Partiendo de la base que el movimiento es el cambio de posición de un objeto en
 Dichos conceptos son:
 - **Posición:** El lugar que ocupa un objeto en un momento determinado. Se define en relación a un punto de referencia
 - **Trayectoria:** El camino que sigue un objeto en movimiento. Puede ser una línea recta, una curva, una parábola, una circunferencia, etc.
-- **Distancia:** La longitud total recorrida por un objeto a lo largo de su trayectoria. Es una magnitud escalar.
+- **Distancia recorrida:** La longitud total recorrida por un objeto a lo largo de su trayectoria. Es una magnitud escalar.
 - **Desplazamiento:** El cambio de posición de un objeto, es decir, la distancia en línea recta desde su posición inicial hasta su posición final, y en qué dirección. Es una magnitud vectorial.
 - **Tiempo:** La duración de un evento o movimiento.
 - **Velocidad:** La rapidez con la que cambia la posición de un objeto y la dirección de ese cambio. Es una magnitud vectorial. Se distingue entre velocidad media (cambio de posición sobre un intervalo de tiempo) y velocidad instantánea (velocidad en un instante específico).
@@ -58,9 +58,7 @@ Para determinar la posición de un punto material, es necesario especificar el [
 
 La posición de un punto, respecto al sistema de referencia elegido, se describe mediante el **vector de posición** $\vec r$.
 
-Para estudiar el movimiento, analizaremos cómo varía el vector de posición $\vec r$ a lo largo del tiempo. Así, buscaremos determinar la función vectorial $\vec r(t)$, que describa cómo varían con el tiempo $t$ cada uno de sus componentes.
-
-El extremo del vector posición $\vec r$ dibuja en el espacio una línea descrita por el punto material en su movimiento. Esta ruta o camino que sigue el punto móvil a lo largo del tiempo se denomina **trayectoria**. Podemos imaginar la trayectoria como una línea que marca el camino exacto del objeto.
+Para estudiar el movimiento, analizaremos cómo varía el vector de posición $\vec r$ a lo largo del tiempo. Así, buscaremos determinar la función vectorial [función vectorial](./vectors/#15-funciones-vectoriales) $\vec r(t)$, que describa cómo varían con el tiempo $t$ cada uno de sus componentes.
 
 $$
  \vec r(t) = x(t)\,\hat\imath + y(t)\,\hat\jmath + z(t)\,\hat k  \tag{2.1}
@@ -68,12 +66,15 @@ $$
 
 donde $x(t)$, $y(t)$ y $z(t)$ son las coordenadas del punto en función del tiempo, y $\hat\imath$, $\hat\jmath$ y $\hat k$ son los vectores unitarios en las direcciones de los ejes X, Y y Z, respectivamente.
 
+El extremo del vector posición $\vec r$ dibuja en el espacio una línea descrita por el punto material en su movimiento. Esta ruta o camino que sigue el punto móvil a lo largo del tiempo se denomina **trayectoria**. Podemos imaginar la trayectoria como una línea que marca el camino exacto del objeto.
+
 ![Figura 2.1: Vector de posición r, indicando la trayectoria de un objeto y su posición en un instante t, respecto a un sistema de coordenadas dado.](vector:svg2_2_1)
 
 Si conocemos la trayectoria del punto móvil (por ejemplo, una línea recta, una circunferencia, etc.), entonces el problema de describir su movimiento se simplifica mucho. Lo único que necesitamos encontrar es una ecuación que nos diga en qué punto de esa trayectoria se encuentra el objeto en cada instante de tiempo. Si llamamos **s** al **camino recorrido** o **longitud de la trayectoria**, el problema cinemático se reduce por tanto a conocer $ s = f(t) $.
 
 Por ejemplo, imaginemos una pelota que cae en línea recta. La trayectoria es una línea vertical. Si encontramos una ecuación $s = f(t)$ que nos diga a qué altura está la pelota en cada segundo, entonces hemos resuelto el problema cinemático para esa pelota.
-<p style="text-align: right;"><a href="#cinemática">Volver al inicio del capítulo</a></p>
+
+[Volver al inicio del capítulo](#cinemática)
 
 ## 3 Vector Desplazamiento
 El instante en el que se inicia el estudio del movimiento de un punto material recibe el nombre de **instante inicial** $t_0$. La posición del punto en dicho instante es la **posición inicial** $\vec r_0$.
@@ -112,4 +113,7 @@ donde $\Delta x$, $\Delta y$ y $\Delta z$ representan cómo varían las coordena
 Si el cuerpo se desplaza en línea recta y sin cambiar el sentido de su movimiento, el módulo del vector desplazamiento coincide con la distancia recorrida por el cuerpo. Pero esto solo se cumple en esas circunstancias, porque el vector desplazamiento **no depende de la trayectoria seguida por el móvil**, sino únicamente del punto inicial y final.
 
 ![Figura 3.1: Mostrando la trayectoria de un móvil y su vector desplazamiento entre dos instantes t1 y t2 como la diferencia entre los vectores de posición de dichos instantes.](vector:svg2_3_1)
-<p style="text-align: right;"><a href="#cinemática">Volver al inicio del capítulo</a></p>
+
+
+[Volver al inicio del capítulo](#cinemática)
+
