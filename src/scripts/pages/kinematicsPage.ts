@@ -98,7 +98,7 @@ export const kinematicsDrawings = {
         // Draw r(1), r(6), and Δr
         space.drawVector([0, 0, 0], r(1), "r1", { strokeColor: "blue" });
         space.drawVector([0, 0, 0], r(6), "r2", { strokeColor: "blue" });
-        space.drawVector(r(1), deltar, "r2 - r1", { strokeColor: "green" }, { corner: "righttop" });
+        space.drawVector(r(1), deltar, "Δr", { strokeColor: "green" }, { corner: "righttop" });
     
         // Draw the trajectory
         space.drawPath(points, "green");
