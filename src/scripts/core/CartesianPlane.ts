@@ -385,13 +385,17 @@ export class CartesianPlane {
 		this.validateCoordinates2D(initialPoint);
         this.validateCoordinates2D(vectorComponents);
 
-		const {strokeColor = "brown", strokeWidth = 2, strokeDasharray = "none", showArrow = true} = lineAttributes;
+		// Destructure lineAttributes and set its default values
+        const {strokeColor = "brown", strokeWidth = 2, strokeDasharray = "none", showArrow = true} = lineAttributes;
 
+        //Calculate vector endpoint using initial point and vector components.
 		const endPoint = math.add(initialPoint, vectorComponents) as Point2D;
 
+        // Transform points coordinates to draw it in the SVG element and destructure the coordinates array
 		const [initialXTransformed, initialYTransformed] = this.transformCoordinates(initialPoint);
 		const [endXTransformed, endYTransformed] = this.transformCoordinates(endPoint);
 
+        // Draw the vector
 		drawSegment(this.svgElement, initialXTransformed, initialYTransformed, endXTransformed, endYTransformed, strokeColor, strokeWidth, strokeDasharray, showArrow);
 
 		if (latexExpression != "") {

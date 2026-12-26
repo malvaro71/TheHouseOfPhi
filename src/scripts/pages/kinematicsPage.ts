@@ -96,9 +96,15 @@ export const kinematicsDrawings = {
         const deltar = math.subtract(r(6), r(1));
     
         // Draw r(1), r(6), and Δr
-        space.drawVector([0, 0, 0], r(1), "r1", { strokeColor: "blue" });
-        space.drawVector([0, 0, 0], r(6), "r2", { strokeColor: "blue" });
-        space.drawVector(r(1), deltar, "Δr", { strokeColor: "green" }, { corner: "righttop" });
+        space.drawVectorB([0, 0, 0], r(1), "\\vec{r_1}", 
+            { strokeColor: "blue" },
+            {scale: 1.2, color: "blue", dx: -20, dy: -22 });
+        space.drawVectorB([0, 0, 0], r(6), "\\vec{r_2}", 
+            { strokeColor: "blue" },
+            { scale: 1.2, color: "blue", dx: -20, dy: -22 });
+        space.drawVectorB(r(1), deltar, "\\Delta \\vec{r}", 
+            { strokeColor: "green" }, 
+            { scale: 1.2, color: "green", dx: -22, dy: 2 });
     
         // Draw the trajectory
         space.drawPath(points, "green");

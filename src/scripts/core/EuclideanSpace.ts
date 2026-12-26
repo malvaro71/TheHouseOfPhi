@@ -170,6 +170,42 @@ export class EuclideanSpace {
         }
     }
 
+/**
+     * Draws a vector in the Euclidean space from a starting point to an end point, which is calculated by adding the vector components to the starting point.
+     * This method allows rendering a LaTeX expression as a label using MathJax.
+     * Optionally, a label can be drawn along the vector.
+     * @param initialPoint - The starting point coordinates in Euclidean space ([x, y, z]).
+     * @param vectorComponents - The vector components to add to the starting point to define the end point ([x, y, z]).
+     * @param latexExpression - The LaTeX expression for the label (default: "").
+     * @param lineAttributes - An object containing style attributes for the vector.
+     * @param mathAttributes - An object containing style attributes for the math label.
+     */
+    drawVectorB(initialPoint: Point3D, vectorComponents: Point3D, latexExpression: string = "", lineAttributes: LineAttributes = {}, mathAttributes: MathAttributes = {}): void {
+        // Validate coordinates1 and coordinates2.
+        [initialPoint, vectorComponents].every(arr => this.validateCoordinates3D(arr));
+
+        // Destructure lineAttributes and set its default values
+        const { strokeColor = "brown", strokeWidth = 2, strokeDasharray = "none", showArrow = true } = lineAttributes;
+
+        //Calculate vector endpoint using initial point and vector components.
+        const endPoint = math.add(initialPoint, vectorComponents) as Point3D;
+
+        // Transform points coordinates to draw it in the SVG element and destructure the coordinates array
+        const [initialXTransformed, initialYTransformed] = this.transformCoordinates(initialPoint);
+        const [endXTransformed, endYTransformed] = this.transformCoordinates(endPoint);
+
+        // Draw the vector
+        drawSegment(this.svgElement, initialXTransformed, initialYTransformed, endXTransformed, endYTransformed, strokeColor, strokeWidth, strokeDasharray, showArrow);
+
+        // Draw label if defined
+        if (latexExpression != "") {
+            const half = vectorComponents.map(element => element / 2) as Point3D;
+            const position = math.add(initialPoint, half) as Point3D;
+            mathAttributes.color = strokeColor;
+            this.drawMath(position, latexExpression, mathAttributes);
+        }
+    }
+
     /**
      * Draws a label for an element at a specified baseline point. 
      * The label can be positioned at one of four corners relative to the point ("righttop", "rightbottom", "lefttop", or "leftbottom").
