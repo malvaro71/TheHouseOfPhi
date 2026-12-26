@@ -5,6 +5,10 @@
 
 import { CartesianPlane } from '../core/CartesianPlane.ts';
 import { EuclideanSpace } from '../core/EuclideanSpace.ts';
+import {
+    ensureSharedMarkerDefs,
+    generateFunctionPoints
+} from '../core/SVGDrawing.js';
 import * as math from 'mathjs';
 import type { Point2D, Point3D } from '../core/types.ts';
 
@@ -60,9 +64,9 @@ export const kinematicsDrawings = {
     },
 
     // ==============================================================================
-    // svg2_3_1 — Trajectory r(t) and displacement vector Δr
+    // svg2_4_1 — Trajectory r(t) and displacement vector Δr
     // ==============================================================================
-    "svg2_3_1": (svg: SVGElement) => {
+    "svg2_4_1": (svg: SVGElement) => {
         // Configure SVG
         svg.setAttribute("viewBox", "0 0 400 400");
         svg.setAttribute("width", "400");
@@ -108,5 +112,56 @@ export const kinematicsDrawings = {
     
         // Draw the trajectory
         space.drawPath(points, "green");
+    },
+
+    // ==============================================================================
+    // svg2_5_1 — 2D trajectory, displacement vector and velocity vectors
+    // ==============================================================================
+    "svg2_5_1": (svg: SVGElement) =>  {
+        // Configure SVG
+        svg.setAttribute("viewBox", "0 0 400 400");
+        svg.setAttribute("width", "400");
+        svg.setAttribute("height", "400");
+    
+        // Create Cartesian plane
+        const plane = new CartesianPlane(svg, 0, 8, 0, 5, 30);
+    
+        // Function defining the trajectory: y = 5 - x²/15
+        function f(x: number): number {
+            return 5 - (x * x) / 15;
+        }
+    
+        // Derivative: dy/dx = -2x/15
+        function df(x: number): number {
+            return -2 * x / 15;
+        }
+    
+        // Generate points along the curve
+        const points: Point2D[] = generateFunctionPoints(f, 1, 8, 20);
+    
+        // Key positions and velocities
+        const r1: Point2D = [3, f(3)];
+        const r2: Point2D = [7, f(7)];
+        const v1: Point2D = [1, df(3)];
+        const v2: Point2D = [1, df(7)];
+        const deltar: Point2D = math.subtract(r2, r1);
+    
+        // Draw vectors r1, r2, Δr, v1, v2
+        plane.drawVectorB([0, 0], r1, "\\vec{r_1}", 
+            { strokeColor: "blue" },
+            { scale: 1.2, color: "blue", dx: -20, dy: -22 });
+        plane.drawVectorB([0, 0], r2, "\\vec{r_2}", { strokeColor: "blue" }, 
+            { scale: 1.2, color: "blue", dx: -20, dy: -22 });
+        plane.drawVectorB(r1, deltar, "\\Delta \\vec{r}", 
+            { strokeColor: "green", strokeWidth: 2 }, 
+            { scale: 1.2, color: "green", dx: -22, dy: 2 });
+        plane.drawVectorB(r1, v1, "\\vec{v_1}", 
+            { strokeColor: "brown", strokeWidth: 2 }, 
+            { scale: 1.2, color: "brown", dx: -20, dy: -25 });
+        plane.drawVectorB(r2, v2, "\\vec{v_2}", 
+            { strokeColor: "brown", strokeWidth: 2 }, 
+            { scale: 1.2, color: "brown", dx: -5, dy: -22 });
+        // Draw trajectory
+        plane.drawPath(points, "green");
     }
 };

@@ -90,11 +90,11 @@ A partir de ahí, la **distancia recorrida, $\ell$** es la longitud total del tr
 
 - **Caso discreto (por tramos):** si dividimos el recorrido en $n$ tramos en los que el móvil no invierte su sentido dentro de cada tramo, sumamos las longitudes de cada tramo:
   $$
-  \ell = \sum_{k=1}^{n} \left|s_k - s_{k-1}\right| \tag{2.2}
+  \ell = \sum_{k=1}^{n} \left|s_k - s_{k-1}\right| \tag{3.1}
   $$
 - **Caso continuo (a partir de $\vec r(t)$):** si trabajamos directamente con la parametrización temporal entre $t_1$ y $t_2$, la distancia recorrida acumula los elementos infinitesimales de arco a lo largo de la curva:
   $$
-  \ell = \int_{t_1}^{t_2} \left\|\frac{d\vec r}{dt}\right\|\,dt \tag{2.3}
+  \ell = \int_{t_1}^{t_2} \left\|\frac{d\vec r}{dt}\right\|\,dt \tag{3.2}
   $$
 
 **Ejemplo.** Un coche circula por una carretera donde tomamos como origen $O$ su kilómetro $0$ y sentido positivo hacia adelante. En el instante inicial ($t = 0$) el coche está en el kilómetro $0$. En $t_1$ avanza hasta el kilómetro $40$, recuerda que dejó un bulto atrás y retrocede hasta el kilómetro $15$, donde llega en $t_2$. En este caso la trayectoria del vehículo es la propia carretera, y la posición del coche en cada momento dentro de la carretera es simplemente el punto kilométrico donde se encuentre. Así que determinar la coordenada curvilínea en cada momento de su movimiento es muy sencillo: Su posición inicial es $s(0) = 0\text{ km}$; su posición cuando recuerda que dejó un bulto atrás es $s(t_1) = 40\text{ km}$; y su posición cuando recoge el bulto olvidado es $s(t_2) = 15\text{ km}$. La distancia recorrida hasta este instante es:
@@ -115,7 +115,7 @@ Ppara representar el cambio de posición del punto material, definimos el **vect
 De este modo:
 
 $$ 
-\Delta\vec r = \vec r(t_2) - \vec r(t_1) \tag{3.1} 
+\Delta\vec r = \vec r(t_2) - \vec r(t_1) \tag{4.1} 
 $$
 
 Si llamamos $\Delta t$ al intervalo de tiempo transcurrido, podemos escribir:
@@ -126,18 +126,26 @@ Si llamamos $\Delta t$ al intervalo de tiempo transcurrido, podemos escribir:
 Y por tanto:
 
 $$ 
-\Delta\vec r = \vec r(t + \Delta t) - \vec r(t) \tag{3.2}
+\Delta\vec r = \vec r(t + \Delta t) - \vec r(t) \tag{4.2}
 $$
 
 que, en coordenadas cartesianas, puede expresarse también como:
 
 $$ 
-\Delta\vec r = \Delta x\,\hat\imath + \Delta y\,\hat\jmath + \Delta z\,\hat k \tag{3.3} 
+\Delta\vec r = \Delta x\,\hat\imath + \Delta y\,\hat\jmath + \Delta z\,\hat k \tag{4.3} 
 $$
 
 donde $\Delta x$, $\Delta y$ y $\Delta z$ representan cómo varían las coordenadas del punto en el intervalo de tiempo considerado.
 
-![Figura 3.1: Mostrando la trayectoria de un móvil y su vector desplazamiento entre dos instantes t1 y t2 como la diferencia entre los vectores de posición de dichos instantes.](vector:svg2_3_1)
+![Figura 4.1: Mostrando la trayectoria de un móvil y su vector desplazamiento entre dos instantes t1 y t2 como la diferencia entre los vectores de posición de dichos instantes.](vector:svg2_4_1)
 
 [Volver al inicio del capítulo](#cinemática)
 
+## 5 Velocidad
+Con la variación temporal del vector posición $\vec r$, tenemos la herramienta necesaria para saber dónde está el punto en cada instante. Ahora nos interesa saber cómo se mueve. Para responder a esta pregunta —qué va a pasar con el móvil en instantes sucesivos— introducimos una nueva magnitud fundamental: la **velocidad**.
+
+Supongamos que un punto material $P$ se traslada, en un intervalo de tiempo $\Delta t$, desde un punto 1 hasta un punto 2, caracterizados respectivamente por los vectores de posición $\vec r_1$ y $\vec r_2$.
+
+![Figura 5.1: Vectores de posición $\vec r_1$ y $\vec r_2$, vector desplazamiento $\Delta \vec r$ y vectores velocidad $\vec v_1$ y $\vec v_2$ de un móvil.](vector:svg2_5_1)
+
+[Volver al inicio del capítulo](#cinemática)
