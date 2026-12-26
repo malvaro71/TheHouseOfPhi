@@ -100,16 +100,15 @@ export const kinematicsDrawings = {
         const deltar = math.subtract(r(6), r(1));
     
         // Draw r(1), r(6), and Δr
-        space.drawVectorB([0, 0, 0], r(1), "\\vec{r_1}", 
+        space.drawVectorB([0, 0, 0], r(1), "\\vec{r}(t_1)", 
             { strokeColor: "blue" },
-            {scale: 1.2, color: "blue", dx: -20, dy: -22 });
-        space.drawVectorB([0, 0, 0], r(6), "\\vec{r_2}", 
+            {scale: 1, color: "blue", dx: -40, dy: -22 });
+        space.drawVectorB([0, 0, 0], r(6), "\\vec{r}(t_2)", 
             { strokeColor: "blue" },
-            { scale: 1.2, color: "blue", dx: -20, dy: -22 });
+            { scale: 1, color: "blue", dx: -28, dy: -22 });
         space.drawVectorB(r(1), deltar, "\\Delta \\vec{r}", 
             { strokeColor: "green" }, 
-            { scale: 1.2, color: "green", dx: -22, dy: 2 });
-    
+            { scale: 1, color: "green", dx: -22, dy: 2 });
         // Draw the trajectory
         space.drawPath(points, "green");
     },
@@ -147,20 +146,20 @@ export const kinematicsDrawings = {
         const deltar: Point2D = math.subtract(r2, r1);
     
         // Draw vectors r1, r2, Δr, v1, v2
-        plane.drawVectorB([0, 0], r1, "\\vec{r_1}", 
+        plane.drawVectorB([0, 0], r1, "\\vec{r}(t_1)", 
             { strokeColor: "blue" },
-            { scale: 1.2, color: "blue", dx: -20, dy: -22 });
-        plane.drawVectorB([0, 0], r2, "\\vec{r_2}", { strokeColor: "blue" }, 
-            { scale: 1.2, color: "blue", dx: -20, dy: -22 });
+            { scale: 1, color: "blue", dx: -30, dy: -22 });
+        plane.drawVectorB([0, 0], r2, "\\vec{r}(t_2)", { strokeColor: "blue" }, 
+            { scale: 1, color: "blue", dx: -20, dy: -22 });
         plane.drawVectorB(r1, deltar, "\\Delta \\vec{r}", 
             { strokeColor: "green", strokeWidth: 2 }, 
             { scale: 1.2, color: "green", dx: -22, dy: 2 });
-        plane.drawVectorB(r1, v1, "\\vec{v_1}", 
+        plane.drawVectorB(r1, v1, "\\vec{v}(t_1)", 
             { strokeColor: "brown", strokeWidth: 2 }, 
-            { scale: 1.2, color: "brown", dx: -20, dy: -25 });
-        plane.drawVectorB(r2, v2, "\\vec{v_2}", 
+            { scale: 1, color: "brown", dx: -20, dy: -25 });
+        plane.drawVectorB(r2, v2, "\\vec{v}(t_2)", 
             { strokeColor: "brown", strokeWidth: 2 }, 
-            { scale: 1.2, color: "brown", dx: -5, dy: -22 });
+            { scale: 1, color: "brown", dx: -35, dy: -2 });
         // Draw trajectory
         plane.drawPath(points, "green");
     }

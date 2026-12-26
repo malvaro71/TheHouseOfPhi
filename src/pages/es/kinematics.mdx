@@ -144,8 +144,60 @@ donde $\Delta x$, $\Delta y$ y $\Delta z$ representan cómo varían las coordena
 ## 5 Velocidad
 Con la variación temporal del vector posición $\vec r$, tenemos la herramienta necesaria para saber dónde está el punto en cada instante. Ahora nos interesa saber cómo se mueve. Para responder a esta pregunta —qué va a pasar con el móvil en instantes sucesivos— introducimos una nueva magnitud fundamental: la **velocidad**.
 
-Supongamos que un punto material $P$ se traslada, en un intervalo de tiempo $\Delta t$, desde un punto 1 hasta un punto 2, caracterizados respectivamente por los vectores de posición $\vec r_1$ y $\vec r_2$.
+Supongamos que un punto material $P$ se traslada, en un intervalo de tiempo $\Delta t$, desde un punto 1 hasta un punto 2, caracterizados respectivamente por los vectores de posición $\vec r(t_1)$ y $\vec r(t_2)$.
 
-![Figura 5.1: Vectores de posición $\vec r_1$ y $\vec r_2$, vector desplazamiento $\Delta \vec r$ y vectores velocidad $\vec v_1$ y $\vec v_2$ de un móvil.](vector:svg2_5_1)
+
+
+Se define la **velocidad media** $\vec v_{med}$ en el intervalo de tiempo $\Delta t$ como:
+
+$$ 
+\vec v_{med} = \frac{\Delta \vec r}{\Delta t} \tag{4.1} 
+$$
+
+La **velocidad instantánea** $\vec v$ se define como:
+
+$$ 
+\vec v = \lim_{\Delta t \to 0} \frac{\Delta \vec r}{\Delta t} = \frac{d\vec r}{dt} \tag{4.2} 
+$$
+
+Es decir, es la rapidez con la que cambia el vector de posición respecto al tiempo.
+
+Observamos que $\Delta \vec r$ está contenido en una recta **secante** a la trayectoria. Cuando $\Delta t \to 0$, el límite de las secantes es la **tangente** a la trayectoria en el punto $\vec r$. Por tanto, la velocidad instantánea es **siempre un vector tangente a la trayectoria**.
+
+![Figura 5.1: Vectores de posición  r(t1) y r(t2), vector desplazamiento Δr y vectores velocidad v(t1) y v(t2) de un móvil.](vector:svg2_5_1)
+
+Teniendo esto en cuenta, si referimos la velocidad instantánea al camino recorrido o a la longitud de la trayectoria durante $\Delta t$, podemos escribir:
+
+$$ 
+\vec v = \lim_{\Delta t\to 0} \frac{\Delta \vec r}{\Delta t} = \lim_{\Delta t \to 0} \frac{\Delta \vec r}{\Delta s} \cdot \frac{\Delta s}{\Delta t} \tag{4.3} 
+$$
+
+A cada vector desplazamiento $\Delta \vec r$ le corresponde una longitud de trayectoria $\Delta s$, para cada intervalo de tiempo $\Delta t$. Normalmente se cumple que $\Delta s > |\Delta \vec r|$. Sin embargo, cuando $\Delta t \to 0$, el arco $\Delta s$ tiende a la cuerda $|\Delta \vec r|$. El primer límite produce un vector unitario, tangente a la trayectoria y con el sentido del movimiento. Este vector se llama **vector tangente unitario** y se representa por $\hat \tau$.
+
+El segundo límite es un escalar que representa el **módulo de la velocidad instantánea**, también llamado **celeridad** o **rapidez**, y se simboliza por $v$.
+
+Así pues:
+
+$$ 
+\vec v = v\,\hat \tau \tag{4.4} 
+$$
+
+Si expresamos la velocidad instantánea en términos de las componentes cartesianas del vector posición, obtenemos:
+
+$$ 
+\vec v = \frac{d\vec r}{dt} = \frac{dx}{dt}\,\hat\imath + \frac{dy}{dt}\,\hat\jmath + \frac{dz}{dt}\,\hat k \tag{4.5} 
+$$
+
+Es decir, las componentes cartesianas de la velocidad instantánea son las derivadas de las componentes del vector posición respecto al tiempo:
+
+$$ 
+\vec v = v_x\,\hat\imath + v_y\,\hat\jmath + v_z\,\hat k \tag{4.6} 
+$$
+
+El módulo de la velocidad instantánea será:
+
+$$ 
+v = |\vec v| = \sqrt{v_x^2 + v_y^2 + v_z^2} \tag{4.7} 
+$$
 
 [Volver al inicio del capítulo](#cinemática)
