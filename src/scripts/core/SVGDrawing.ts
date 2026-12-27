@@ -1,4 +1,5 @@
 import * as math from 'mathjs';
+import type { Point3D } from './types.ts';
 
 /**
  * Creates an SVG marker element with a given ID and fill color.
@@ -362,7 +363,7 @@ export function writeValue(elementId: string, value: any[] | string | number): v
  * The list starts with the point at `intervalStart` and ends with the point at `intervalEnd`.
  * @throws {Error} If `numberOfPoints` is less than 2, or if `intervalStart` is greater than `intervalEnd`.
  */
-export function generateFunctionPoints(func: (x: number) => number, intervalStart: number, intervalEnd: number, numberOfPoints: number): [number, number][] {
+export function generateFunctionPoints2D(func: (x: number) => number, intervalStart: number, intervalEnd: number, numberOfPoints: number): [number, number][] {
     if (numberOfPoints < 2) {
         throw new Error("numberOfPoints must be an integer greater than or equal to 2 to define an interval.");
     }
@@ -377,6 +378,38 @@ export function generateFunctionPoints(func: (x: number) => number, intervalStar
         const x = intervalStart + i * step;
         const y = func(x);
         points.push([x, y]);
+    }
+
+    return points;
+}
+
+/**
+ * Generates an ordered list of 3D points (x, y, z) for a given parametric function
+ * over a specified interval. The parameter t is equally spaced within the interval
+ *
+ * @param func - The mathematical function to evaluate.
+ * It should take a single number as input and return a point in 3D space.
+ * @param intervalStart - The inclusive starting point (inferior limit) of the parametric interval.
+ * @param intervalEnd - The inclusive ending point (superior limit) of the parametric interval.
+ * @param numberOfPoints - The total number of points to generate. Must be an integer greater than or equal to 2.
+ * @returns An ordered list of points, where each point is an array `[x, y, z]`.
+ * The list starts with the point at `intervalStart` and ends with the point at `intervalEnd`.
+ * @throws {Error} If `numberOfPoints` is less than 2, or if `intervalStart` is greater than `intervalEnd`.
+ */
+export function generateFunctionPoints3D(func: (t: number) => Point3D, intervalStart: number, intervalEnd: number, numberOfPoints: number): Point3D[] {
+    if (!Number.isInteger(numberOfPoints) || numberOfPoints < 2) {
+        throw new Error("numberOfPoints must be an integer greater than or equal to 2 to define an interval.");
+    }
+    if (intervalStart > intervalEnd) {
+        throw new Error("intervalStart cannot be greater than intervalEnd.");
+    }
+
+    const points: Point3D[] = [];
+    const step = (intervalEnd - intervalStart) / (numberOfPoints - 1);
+
+    for (let i = 0; i < numberOfPoints; i++) {
+        const t = intervalStart + i * step;
+        points.push(func(t));
     }
 
     return points;

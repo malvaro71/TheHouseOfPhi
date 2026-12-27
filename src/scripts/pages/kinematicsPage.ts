@@ -7,7 +7,8 @@ import { CartesianPlane } from '../core/CartesianPlane.ts';
 import { EuclideanSpace } from '../core/EuclideanSpace.ts';
 import {
     ensureSharedMarkerDefs,
-    generateFunctionPoints
+    generateFunctionPoints2D,
+    generateFunctionPoints3D
 } from '../core/SVGDrawing.js';
 import * as math from 'mathjs';
 import type { Point2D, Point3D } from '../core/types.ts';
@@ -84,33 +85,41 @@ export const kinematicsDrawings = {
             return [x, y, z];
         }
     
-        // Generate points along the trajectory
-        const numberOfPoints = 20;
+        // Define time interval for the trajectory and displacement vector   
         const t0 = 0;
         const tf = 10;
-        const step = (tf - t0) / (numberOfPoints - 1);
-    
-        const points: Point3D[] = [];
-        for (let i = 0; i < numberOfPoints; i++) {
-            const t = t0 + i * step;
-            points.push(r(t));
-        }
-    
-        // Displacement vector Δr = r(6) - r(1)
-        const deltar = math.subtract(r(6), r(1));
-    
-        // Draw r(1), r(6), and Δr
-        space.drawVectorB([0, 0, 0], r(1), "\\vec{r}(t_1)", 
-            { strokeColor: "blue" },
-            {scale: 1, color: "blue", dx: -40, dy: -22 });
-        space.drawVectorB([0, 0, 0], r(6), "\\vec{r}(t_2)", 
-            { strokeColor: "blue" },
-            { scale: 1, color: "blue", dx: -28, dy: -22 });
-        space.drawVectorB(r(1), deltar, "\\Delta \\vec{r}", 
-            { strokeColor: "green" }, 
-            { scale: 1, color: "green", dx: -22, dy: 2 });
+        const t1 = 1;
+        const t2 = 6;
+
+        // Number of points to generate along the trajectory and displacement vector
+        const numberOfPoints = 20;
+
+        // Generate points along the trajectory
+        const points = generateFunctionPoints3D(r, t0, tf, numberOfPoints);
+
+        // Generate points along Δs
+        const arcPoints = generateFunctionPoints3D(r, t1, t2, numberOfPoints);
+
         // Draw the trajectory
         space.drawPath(points, "green");
+
+        // Draw Δs
+        space.drawPath(arcPoints, "orange");
+    
+        // Displacement vector Δr = r(t2) - r(t1)
+        const deltar = math.subtract(r(t2), r(t1));
+    
+        // Draw the position vectors and Δr
+        space.drawVectorB([0, 0, 0], r(t1), "\\vec{r}(t_1)",
+            { strokeColor: "blue" },
+            {scale: 1, color: "blue", dx: -40, dy: -22 });
+        space.drawVectorB([0, 0, 0], r(t2), "\\vec{r}(t_2)",
+            { strokeColor: "blue" },
+            { scale: 1, color: "blue", dx: -28, dy: -22 });
+        space.drawVectorB(r(t1), deltar, "\\Delta \\vec{r}",
+            { strokeColor: "green" }, 
+            { scale: 1, color: "green", dx: -22, dy: 2 });
+        space.drawMath(r((t1 + t2) / 2), "\\Delta s", { color: "orange", dx: 8, dy: -12 });
     },
 
     // ==============================================================================
@@ -136,7 +145,7 @@ export const kinematicsDrawings = {
         }
     
         // Generate points along the curve
-        const points: Point2D[] = generateFunctionPoints(f, 1, 8, 20);
+        const points: Point2D[] = generateFunctionPoints2D(f, 1, 8, 20);
     
         // Key positions and velocities
         const r1: Point2D = [3, f(3)];

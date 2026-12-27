@@ -14,33 +14,33 @@ import MathJax from '../../components/MathJax.astro'; // Carga la librería Math
 # Cinemática
 
 ## 1. Introducción
-La **cinemática** es una rama de la física que se encarga de estudiar el movimiento de los cuerpos sin preocuparse por las causas que lo originan. Esencialmente, la cinemática describe cómo se mueven los objetos en el espacio y el tiempo.
+La **cinemática** es la rama de la física que estudia cómo se mueven los cuerpos en el espacio y en el tiempo, sin entrar en las fuerzas o causas que provocan ese movimiento.
 
-Comencemos definiendo el **movimiento** de un cuerpo como el cambio contínuo de su posición a lo largo del tiempo.
+Para empezar, definimos el **movimiento** de un cuerpo como el cambio continuo de su posición a lo largo del tiempo.
 
-Para reducir la complejidad del movimiento, en lugar de estudiar el movimiento de cualquier cuerpo, comenzaremos estudiando el movimiento de un **punto material** o **partícula**; con el cual representamos a veces, de modo burdo, a un cuerpo. Y lo definimos como un punto geométrico en el que consideramos que está concentrada toda la masa del cuerpo.
+En este capítulo, para no complicar el análisis desde el principio, estudiaremos el movimiento de un **punto material** o **partícula**: una idealización útil en la que tratamos el cuerpo como un punto geométrico donde se concentra toda su masa.
 
-Entonces, vamos a centrarnos en los conceptos básicos necesarios para analizar el movimiento:
-- **Vector de posición:** El lugar que ocupa un objeto en un momento determinado. Se define en relación a un punto de referencia
-- **Trayectoria:** El camino que sigue un objeto en movimiento. Puede ser una línea recta, una curva, una parábola, una circunferencia, etc.
+Vamos a estructurar el estudio en dos partes. En la primera, nos centraremos en los conceptos básicos necesarios para describir el movimiento:
+- **Vector de posición:** El vector que localiza a un objeto en un instante dado respecto a un sistema de referencia.
+- **Trayectoria:** El camino que sigue un objeto al moverse; puede ser una recta, una curva, una parábola, una circunferencia, etc.
 - **Coordenada curvilínea:** La posición de un objeto medida a lo largo de su trayectoria respecto a un origen. Es una magnitud escalar con signo.
-- **Distancia recorrida:** La longitud total recorrida por un objeto a lo largo de su trayectoria. Es una magnitud escalar.
-- **Vector Desplazamiento:** El cambio de posición de un objeto, es decir, la distancia en línea recta desde su posición inicial hasta su posición final, y en qué dirección. Es una magnitud vectorial.
-- **Velocidad:** La rapidez con la que cambia la posición de un objeto y la dirección de ese cambio. Es una magnitud vectorial. Se distingue entre velocidad media (cambio de posición sobre un intervalo de tiempo) y velocidad instantánea (velocidad en un instante específico).
-- **Rapidez o celeridad:** La magnitud de la velocidad, es decir, solo indica qué tan rápido se mueve un objeto, sin considerar la dirección. Es una magnitud escalar.
-- **Aceleración:** La tasa de cambio de la velocidad de un objeto a lo largo del tiempo. Indica si la velocidad aumenta, disminuye o cambia de dirección. Es una magnitud vectorial.
+- **Distancia recorrida:** La longitud total del tramo de trayectoria que recorre un objeto. Es una magnitud escalar.
+- **Vector Desplazamiento:** El cambio de posición de un objeto —la recta que une su posición inicial con la final, con su dirección y sentido—. Es una magnitud vectorial.
+- **Velocidad:** Qué tan rápido cambia la posición de un objeto y en qué dirección. Es una magnitud vectorial; se distingue entre velocidad media (en un intervalo) y velocidad instantánea (en un instante concreto).
+- **Rapidez o celeridad:** El módulo de la velocidad; indica solo cuán rápido se mueve el objeto, sin atender a la dirección. Es una magnitud escalar.
+- **Aceleración:** La tasa de cambio de la velocidad en el tiempo. Indica si el móvil aumenta o disminuye su rapidez, o si cambia de dirección. Es una magnitud vectorial.
 
-Además, la cinemática clasifica los movimientos según su trayectoria y su aceleración, estudiando distintos tipos de movimiento como:
-- **Movimiento Rectilíneo Uniforme (MRU):** Trayectoria en línea recta y velocidad constante (sin aceleración).
-- **Movimiento Rectilíneo Uniformemente Acelerado (MRUA):** Trayectoria en línea recta y aceleración constante.
-- **Movimiento Circular Uniforme (MCU)**: Trayectoria circular con rapidez constante, pero con cambio continuo en la dirección de la velocidad (lo que implica aceleración centrípeta).
-- **Movimiento Circular Uniformemente Acelerado (MCUA)**: Trayectoria circular con aceleración angular constante, lo que hace que la velocidad angular varíe.
-- **Movimiento Parabólico**: Un tipo de movimiento curvilíneo que combina un movimiento horizontal uniforme con un movimiento vertical uniformemente acelerado (bajo la influencia de la gravedad, por ejemplo).
-- **Movimiento Armónico Simple (MAS)**: Un movimiento periódico de vaivén alrededor de un punto de equilibrio.
+Después, apoyándonos en estos conceptos, veremos cómo se clasifican los movimientos según su trayectoria y su aceleración, y repasaremos algunos casos sencillos:
+- **Movimiento Rectilíneo Uniforme (MRU):** Trayectoria recta y velocidad constante (sin aceleración).
+- **Movimiento Rectilíneo Uniformemente Acelerado (MRUA):** Trayectoria recta y aceleración constante.
+- **Movimiento Circular Uniforme (MCU):** Trayectoria circular con rapidez constante, pero con cambio continuo en la dirección de la velocidad (lo que exige aceleración centrípeta).
+- **Movimiento Circular Uniformemente Acelerado (MCUA):** Trayectoria circular con aceleración angular constante, lo que hace variar la velocidad angular.
+- **Movimiento Parabólico:** Movimiento curvilíneo que combina un avance horizontal uniforme con un movimiento vertical uniformemente acelerado (como ocurre bajo la gravedad).
+- **Movimiento Armónico Simple (MAS):** Movimiento periódico de vaivén en torno a una posición de equilibrio.
 
-En resumen, la cinemática se centra en describir y predecir la posición, la velocidad y la aceleración de los cuerpos en función del tiempo, sin entrar en las fuerzas que provocan dicho movimiento.
+En resumen, la cinemática nos da el lenguaje para describir y predecir posición, velocidad y aceleración en función del tiempo, dejando las causas físicas para la dinámica.
 
-En las siguientes secciones de este artículo, iremos explicando cada uno de los conceptos que acabamos de enumerar.
+A continuación iremos desarrollando cada uno de estos conceptos con calma.
 
 ### 1.1. Bloques fundamentales del capítulo
 Este capítulo se organiza en los siguientes bloques de consulta:
@@ -53,9 +53,9 @@ Este capítulo se organiza en los siguientes bloques de consulta:
 
 ## 2 Vector de posición y trayectoria
 
-Para determinar la posición de un punto material, es necesario especificar un sistema de coordenadas. Existen distintas clases —como el cartesiano, el polar o el cilíndrico—; en el capítulo de vectores ya hemos expuesto el [sistema de coordenadas cartesianas](./vectors/#4-sistema-de-coordenadas-cartesianas), que será el que usemos aquí.
+Para situar un punto material en el espacio, primero hay que fijar un sistema de coordenadas. Existen varias opciones —como el cartesiano, el polar o el cilíndrico—; en el capítulo de vectores ya vimos el [sistema de coordenadas cartesianas](./vectors/#4-sistema-de-coordenadas-cartesianas), que será nuestra referencia habitual aquí.
 
-Respecto a ese sistema de referencia, la posición se representa mediante el **vector de posición** $\vec r$, que va desde el origen de coordenadas hasta la posición del del punto material:
+Con ese sistema elegido, representamos la posición mediante el **vector de posición** $\vec r$, trazado desde el origen de coordenadas hasta la posición del punto material:
 
 $$
  \vec r = x\,\hat\imath + y\,\hat\jmath + z\,\hat k  \tag{2.1}
@@ -63,13 +63,13 @@ $$
 
 donde $x$, $y$ y $z$ son sus coordenadas, y $\hat\imath$, $\hat\jmath$ y $\hat k$ son los vectores unitarios en las direcciones de los ejes $X$, $Y$ y $Z$, respectivamente.
 
-El instante en el que se inicia el estudio del movimiento de un punto material recibe el nombre de **instante inicial, $t_0$**. La posición del punto en dicho instante es la **posición inicial, $\vec r_0$**.
+Llamamos **instante inicial, $t_0$**, al momento en que empezamos a observar el movimiento, y **posición inicial, $\vec r_0$**, al lugar que ocupa el móvil en ese instante.
 
-Como el sistema de referencia temporal, al igual que el instante de referencia espacial, es arbitrario, se suele considerar $t_0 = 0$.
+Como elegir el cero del reloj es tan arbitrario como elegir el origen espacial, suele tomarse $t_0 = 0$.
 
-Con el paso del tiempo, el móvil irá cambiando de posición. En el instante $t_1$, su posición será $\vec r(t_1)$; en el instante $t_2$, será $\vec r(t_2)$; y así sucesivamente.
+A medida que pasa el tiempo, el móvil cambia de lugar: en $t_1$ está en $\vec r(t_1)$, en $t_2$ en $\vec r(t_2)$, y así sucesivamente.
 
-Entonces, para estudiar el movimiento de un punto material, analizaremos cómo varía su vector de posición $\vec r$ a lo largo del tiempo. Así, buscaremos determinar la función vectorial [función vectorial](./vectors/#15-funciones-vectoriales) $\vec r(t)$, que describa cómo varían con el tiempo $t$ cada uno de sus componentes.
+Para estudiar el movimiento completo, nos interesa ver cómo evoluciona $\vec r$ con el tiempo. Buscamos, por tanto, la [función vectorial](./vectors/#15-funciones-vectoriales) $\vec r(t)$ que recoge la evolución temporal de cada componente:
 
 $$
  \vec r(t) = x(t)\,\hat\imath + y(t)\,\hat\jmath + z(t)\,\hat k  \tag{2.2}
@@ -77,127 +77,135 @@ $$
 
 donde $x(t)$, $y(t)$ y $z(t)$ son las coordenadas del punto material en función del tiempo.
 
-El conjunto de puntos ocupados sucesivamente por el extremo de $\vec r(t)$ —es decir, la línea que dibuja el punto material al moverse— se denomina **trayectoria**. Podemos imaginarla como el camino geométrico que marca el recorrido del objeto.
+Si imaginamos el extremo de $\vec r(t)$ dejando un rastro al moverse, la línea que dibuja es la **trayectoria**: el camino geométrico que describe el objeto.
+
+Como veremos más adelante, esa misma curva puede expresarse mediante la ecuación vectorial $\vec r(t)$ o mediante una ecuación escalar $f(x,y,z) = 0$ que relaciona sus coordenadas.
 
 ![Figura 2.1: Vector de posición r respecto a un sistema de coordenadas dado, indicando la posicón de un objeto en un istante t y trayectoria descrita por el objeto a lo largo del tiempo.](vector:svg2_2_1)
 
 [Volver al inicio del capítulo](#cinemática)
 
 ## 3 Coordenada curvilínea y distancia recorrida
-Cuando la trayectoria es conocida (por ejemplo, una vía o una carretera), podemos situar un punto sobre ella fijando un origen $O$ y un sentido positivo de recorrido. A la posición medida a lo largo de la curva con ese convenio se la llama **coordenada curvilínea, $s$** (análoga a los puntos kilométricos): su valor absoluto indica la longitud del arco desde $O$, y su signo indica si queda en el sentido positivo o en el opuesto.
+Cuando ya conocemos la forma de la trayectoria, podemos medir dónde está el móvil sobre ella eligiendo un origen $O$ y un sentido positivo. A esa medida escalar con signo la llamamos **coordenada curvilínea, $s(t)$**: su valor absoluto indica la distancia a lo largo del arco desde $O$, y su signo señala si queda en el sentido positivo o en el contrario.
 
-A partir de ahí, la **distancia recorrida, $\ell$** es la longitud total del tramo de trayectoria efectivamente recorrido entre dos posiciones o instantes:
+Si disponemos de la descripción geométrica de la curva, podemos parametrizarla con $s$ mediante una función vectorial, que llamaremos $\vec \rho(s)$ para no mezclarla con $\vec r(t)$: cada valor de $s$ nos devuelve el vector de posición del punto correspondiente sobre la trayectoria. Esta función recoge la geometría del camino, al margen del ritmo al que se recorra.
 
-- **Caso discreto (por tramos):** si dividimos el recorrido en $n$ tramos en los que el móvil no invierte su sentido dentro de cada tramo, sumamos las longitudes de cada tramo:
+Una vez fijada $\vec \rho(s)$, conocer cómo varía $s(t)$ con el tiempo basta para saber dónde está el móvil en cada instante:
+
+$$
+\vec r(t) = \vec \rho(s(t)) \tag{3.1}
+$$
+
+En la práctica, cuando el camino está prefijado, esto permite trabajar con la función escalar $s(t)$ en vez de calcular $\vec r(t)$ desde cero; la posición tridimensional se recupera componiendo ambas funciones.
+
+Conviene no confundir la coordenada curvilínea con la distancia recorrida, $\ell$, que es la longitud total que ha cubierto el móvil a lo largo de la trayectoria entre dos instantes (sumando cada tramo si cambia de sentido):
+
+- **Caso discreto (por tramos):** si dividimos el trayecto en $n$ tramos sin cambios de sentido dentro de cada uno, sumamos la longitud de cada tramo:
   $$
-  \ell = \sum_{k=1}^{n} \left|s_k - s_{k-1}\right| \tag{3.1}
+  \ell = \sum_{k=1}^{n} \left|s_k - s_{k-1}\right| \tag{3.2}
   $$
-- **Caso continuo (a partir de $\vec r(t)$):** si trabajamos directamente con la parametrización temporal entre $t_1$ y $t_2$, la distancia recorrida acumula los elementos infinitesimales de arco a lo largo de la curva:
+- **Caso continuo (a partir de $\vec r(t)$):** si partimos de la evolución temporal entre $t_1$ y $t_2$, acumulamos los elementos infinitesimales de arco a lo largo de la curva:
   $$
-  \ell = \int_{t_1}^{t_2} \left\|\frac{d\vec r}{dt}\right\|\,dt \tag{3.2}
+  \ell = \int_{t_1}^{t_2} \left\|\frac{d\vec r}{dt}\right\|\,dt \tag{3.3}
   $$
 
-**Ejemplo.** Un coche circula por una carretera donde tomamos como origen $O$ su kilómetro $0$ y sentido positivo hacia adelante. En el instante inicial ($t = 0$) el coche está en el kilómetro $0$. En $t_1$ avanza hasta el kilómetro $40$, recuerda que dejó un bulto atrás y retrocede hasta el kilómetro $15$, donde llega en $t_2$. En este caso la trayectoria del vehículo es la propia carretera, y la posición del coche en cada momento dentro de la carretera es simplemente el punto kilométrico donde se encuentre. Así que determinar la coordenada curvilínea en cada momento de su movimiento es muy sencillo: Su posición inicial es $s(0) = 0\text{ km}$; su posición cuando recuerda que dejó un bulto atrás es $s(t_1) = 40\text{ km}$; y su posición cuando recoge el bulto olvidado es $s(t_2) = 15\text{ km}$. La distancia recorrida hasta este instante es:
+**Ejemplo.** Imagina un coche en una carretera tomando el kilómetro $0$ como origen $O$ y el avance como sentido positivo. En $t = 0$ parte del kilómetro $0$; en $t_1$ llega al kilómetro $40$, recuerda que olvidó un bulto y retrocede hasta el kilómetro $15$, donde llega en $t_2$. Aquí la trayectoria es la propia carretera, así que la coordenada curvilínea en cada momento coincide con el punto kilométrico: $s(0) = 0\text{ km}$, $s(t_1) = 40\text{ km}$ y $s(t_2) = 15\text{ km}$. La distancia recorrida hasta $t_2$ es:
 
 $$
 \ell = \sum_{k=1}^{2} \left|s_k - s_{k-1}\right| = |40 - 0| + |15 - 40| = 40 + 25 = 65\text{ km}
 $$
 
-Por otro lado, la posición del coche en el espacio podría expresarse mediante el vector de posición en coordenadas cartesianas $\vec r(t)$ respecto a un sistema de referencia tridimensional (por ejemplo, con el origen fijado en el kilómetro $0$ de la carretera, asignando el eje $X$ a la dirección este-oeste, el eje $Y$  a la norte-sur y el eje $Z$ la altitud): $\vec r(t_2) = x_2\,\hat\imath + y_2\,\hat\jmath + z_2\,\hat k$. A diferencia de la coordenada curvilínea $s(t)$, este vector localiza el punto en el espacio por sí solo.
+Si, en cambio, queremos situar el coche en el espacio tridimensional, podemos usar el vector de posición cartesiano $\vec r(t_2)$ respecto a un sistema con origen en el kilómetro $0$ (por ejemplo, $X$ este-oeste, $Y$ norte-sur y $Z$ altitud): $\vec r(t_2) = x_2\,\hat\imath + y_2\,\hat\jmath + z_2\,\hat k$. A diferencia de $s(t)$, este vector ubica el punto directamente en el espacio.
 
-Para conocer el valor de $\vec r(t)$ en la práctica hay dos vías: calcularlo a partir de $s(t)$ y del trazado geométrico de la carretera (su trayectoria), o medirlo directamente con un sistema de posicionamiento, como un GPS.
+En la práctica, para obtener $\vec r(t_2)$ tenemos dos caminos: calcularlo a partir de $s(t_2)$ y del trazado de la carretera, o medirlo directamente con un receptor GPS o dispositivo de navegación.
 
 [Volver al inicio del capítulo](#cinemática)
 
 ## 4 Vector Desplazamiento
-Ppara representar el cambio de posición del punto material, definimos el **vector desplazamiento, $\Delta \vec r$** en el intervalo de tiempo $[t_1, t_2]$ como un vector cuyo origen es la posición del punto en el instante $t_1$ y cuyo extremo es la posición en el instante $t_2$.
+Para resumir el cambio neto de posición del punto material entre dos instantes $t_1$ y $t_2$, definimos el **vector desplazamiento, $\Delta \vec r$**, como el vector que va desde la posición en $t_1$ hasta la posición en $t_2$.
 
-De este modo:
+Así:
 
 $$ 
 \Delta\vec r = \vec r(t_2) - \vec r(t_1) \tag{4.1} 
 $$
 
-Si llamamos $\Delta t$ al intervalo de tiempo transcurrido, podemos escribir:
+Si llamamos $\Delta t$ al tiempo transcurrido, podemos escribir:
 
-- $t_1 = t$
-- $t_2 = t + \Delta t$
+- $t_1 = t$.
+- $t_2 = t + \Delta t$.
 
-Y por tanto:
+Y, por tanto:
 
 $$ 
-\Delta\vec r = \vec r(t + \Delta t) - \vec r(t) \tag{4.2}
+\Delta\vec r = \vec r(t + \Delta t) - \vec r(t) \tag{4.2} 
 $$
 
-que, en coordenadas cartesianas, puede expresarse también como:
+que, en coordenadas cartesianas, se expresa también como:
 
 $$ 
 \Delta\vec r = \Delta x\,\hat\imath + \Delta y\,\hat\jmath + \Delta z\,\hat k \tag{4.3} 
 $$
 
-donde $\Delta x$, $\Delta y$ y $\Delta z$ representan cómo varían las coordenadas del punto en el intervalo de tiempo considerado.
+donde $\Delta x$, $\Delta y$ y $\Delta z$ indican cuánto ha cambiado cada coordenada en ese intervalo.
 
 ![Figura 4.1: Mostrando la trayectoria de un móvil y su vector desplazamiento entre dos instantes t1 y t2 como la diferencia entre los vectores de posición de dichos instantes.](vector:svg2_4_1)
 
 [Volver al inicio del capítulo](#cinemática)
 
 ## 5 Velocidad
-Con la variación temporal del vector posición $\vec r$, tenemos la herramienta necesaria para saber dónde está el punto en cada instante. Ahora nos interesa saber cómo se mueve. Para responder a esta pregunta —qué va a pasar con el móvil en instantes sucesivos— introducimos una nueva magnitud fundamental: la **velocidad**.
+Saber dónde está el móvil en cada instante ya nos permite anticipar su movimiento. Ahora introducimos la **velocidad**, la magnitud que nos ayuda a responder qué va a ocurrir con su posición en los instantes siguientes.
 
-Supongamos que un punto material $P$ se traslada, en un intervalo de tiempo $\Delta t$, desde un punto 1 hasta un punto 2, caracterizados respectivamente por los vectores de posición $\vec r(t_1)$ y $\vec r(t_2)$.
+Supongamos que un punto material $P$ pasa, en un intervalo $\Delta t$, desde la posición $\vec r(t_1)$ hasta $\vec r(t_2)$.
 
-
-
-Se define la **velocidad media** $\vec v_{med}$ en el intervalo de tiempo $\Delta t$ como:
+Definimos la **velocidad media** $\vec v_{med}$ en el intervalo $\Delta t$ como:
 
 $$ 
-\vec v_{med} = \frac{\Delta \vec r}{\Delta t} \tag{4.1} 
+\vec v_{med} = \frac{\Delta \vec r}{\Delta t} \tag{5.1} 
 $$
 
-La **velocidad instantánea** $\vec v$ se define como:
+La **velocidad instantánea** $\vec v$ se obtiene tomando el límite cuando el intervalo se hace arbitrariamente pequeño:
 
 $$ 
-\vec v = \lim_{\Delta t \to 0} \frac{\Delta \vec r}{\Delta t} = \frac{d\vec r}{dt} \tag{4.2} 
+\vec v = \lim_{\Delta t \to 0} \frac{\Delta \vec r}{\Delta t} = \frac{d\vec r}{dt} \tag{5.2} 
 $$
 
-Es decir, es la rapidez con la que cambia el vector de posición respecto al tiempo.
+Es decir, mide cuán rápido cambia el vector de posición respecto al tiempo.
 
-Observamos que $\Delta \vec r$ está contenido en una recta **secante** a la trayectoria. Cuando $\Delta t \to 0$, el límite de las secantes es la **tangente** a la trayectoria en el punto $\vec r$. Por tanto, la velocidad instantánea es **siempre un vector tangente a la trayectoria**.
+Geométricamente, $\Delta \vec r$ se apoya en una **secante** a la trayectoria; cuando $\Delta t \to 0$, esa secante tiende a la **tangente** en el punto considerado. De ahí que la velocidad instantánea sea **siempre tangente a la trayectoria**.
 
 ![Figura 5.1: Vectores de posición  r(t1) y r(t2), vector desplazamiento Δr y vectores velocidad v(t1) y v(t2) de un móvil.](vector:svg2_5_1)
 
-Teniendo esto en cuenta, si referimos la velocidad instantánea al camino recorrido o a la longitud de la trayectoria durante $\Delta t$, podemos escribir:
+Si sustituimos $\vec r(t) = \vec \rho(s(t))$ de la relación (3.1) y aplicamos la regla de la cadena, llegamos a:
 
-$$ 
-\vec v = \lim_{\Delta t\to 0} \frac{\Delta \vec r}{\Delta t} = \lim_{\Delta t \to 0} \frac{\Delta \vec r}{\Delta s} \cdot \frac{\Delta s}{\Delta t} \tag{4.3} 
+$$
+\vec v = \frac{d\vec r}{dt} = \frac{d\vec \rho}{ds}\frac{ds}{dt} \tag{5.3}
 $$
 
-A cada vector desplazamiento $\Delta \vec r$ le corresponde una longitud de trayectoria $\Delta s$, para cada intervalo de tiempo $\Delta t$. Normalmente se cumple que $\Delta s > |\Delta \vec r|$. Sin embargo, cuando $\Delta t \to 0$, el arco $\Delta s$ tiende a la cuerda $|\Delta \vec r|$. El primer límite produce un vector unitario, tangente a la trayectoria y con el sentido del movimiento. Este vector se llama **vector tangente unitario** y se representa por $\hat \tau$.
+Como $s$ mide longitud de arco sobre la curva, $\frac{d\vec \rho}{ds}$ es un vector tangente unitario orientado en el sentido creciente de $s$. Por ello, el módulo de la velocidad instantánea es $v = \left|\frac{ds}{dt}\right|$. Si el móvil está en movimiento, el vector unitario tangente en el sentido de avance es $\hat \tau = \operatorname{sgn}\left(\frac{ds}{dt}\right)\frac{d\vec \rho}{ds}$, donde el signo de $\frac{ds}{dt}$ indica si $s$ crece o decrece.
 
-El segundo límite es un escalar que representa el **módulo de la velocidad instantánea**, también llamado **celeridad** o **rapidez**, y se simboliza por $v$.
-
-Así pues:
+De este modo:
 
 $$ 
-\vec v = v\,\hat \tau \tag{4.4} 
+\vec v = v\,\hat \tau \tag{5.4} 
 $$
 
-Si expresamos la velocidad instantánea en términos de las componentes cartesianas del vector posición, obtenemos:
+En componentes cartesianas, la velocidad instantánea se escribe como:
 
 $$ 
-\vec v = \frac{d\vec r}{dt} = \frac{dx}{dt}\,\hat\imath + \frac{dy}{dt}\,\hat\jmath + \frac{dz}{dt}\,\hat k \tag{4.5} 
+\vec v = \frac{d\vec r}{dt} = \frac{dx}{dt}\,\hat\imath + \frac{dy}{dt}\,\hat\jmath + \frac{dz}{dt}\,\hat k \tag{5.5} 
 $$
 
-Es decir, las componentes cartesianas de la velocidad instantánea son las derivadas de las componentes del vector posición respecto al tiempo:
+Es decir, derivando cada coordenada respecto al tiempo:
 
 $$ 
-\vec v = v_x\,\hat\imath + v_y\,\hat\jmath + v_z\,\hat k \tag{4.6} 
+\vec v = v_x\,\hat\imath + v_y\,\hat\jmath + v_z\,\hat k \tag{5.6} 
 $$
 
-El módulo de la velocidad instantánea será:
+Y su módulo es:
 
 $$ 
-v = |\vec v| = \sqrt{v_x^2 + v_y^2 + v_z^2} \tag{4.7} 
+v = |\vec v| = \sqrt{v_x^2 + v_y^2 + v_z^2} \tag{5.7} 
 $$
 
 [Volver al inicio del capítulo](#cinemática)

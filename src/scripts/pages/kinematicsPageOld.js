@@ -5,7 +5,7 @@
 // Imports
 import {
     ensureSharedMarkerDefs,
-    generateFunctionPoints
+    generateFunctionPoints2D
 } from '../core/SVGDrawing.js';
 
 import { CartesianPlane } from '../core/CartesianPlane.js';
@@ -147,7 +147,7 @@ function renderKinematics1_3() {
     }
 
     // Generate points along the curve
-    const points = generateFunctionPoints(f, 1, 8, 20);
+    const points = generateFunctionPoints2D(f, 1, 8, 20);
 
     // Key positions and velocities
     const r1 = [3, f(3)];
@@ -192,7 +192,7 @@ function renderKinematics1_4() {
     }
 
     // Generate points along the curve
-    const points = generateFunctionPoints(f, 1, 8, 20);
+    const points = generateFunctionPoints2D(f, 1, 8, 20);
     plane.drawPath(points, "green");
 
     // Reference center for drawing r1 and r2
