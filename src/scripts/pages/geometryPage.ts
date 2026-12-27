@@ -9,13 +9,14 @@ import { ensureSharedMarkerDefs } from '../core/SVGDrawing.ts';
 import * as math from 'mathjs';
 import type { Point2D } from '../core/types.ts';
 
+// Declare MathJax to avoid TypeScript errors for the global variable loaded externally
+declare const MathJax: any;
+
 /**
  * Sets up interactivity for example about parametric equation of a line,
  * Given the basepoint A and the director vector v.
  */
 function setupExampleA1_2_1Interactivity() {
-    // Declare MathJax to avoid TypeScript errors for the global variable loaded externally
-    declare const MathJax: any;
 
     // Get input fields where the user enters values
     const inputPx = document.getElementById('input-exaA1_2_1Px') as HTMLInputElement;
@@ -121,8 +122,6 @@ function drawsvgA1_2_1(pointCoordinates?: Point2D) {
  * Listens for changes in numerical inputs and updates calculations, formulas, and the graph.
  */
 function setupExempleA1_2_2Interactivity() {
-    // Declare MathJax to avoid TypeScript errors for the global variable loaded externally
-    declare const MathJax: any;
 
     // Get svg element
     const svg = document.getElementById('svgA1_2_2');
@@ -228,8 +227,8 @@ function drawExampleA1_2_2(pointCoordinates?: Point2D, slope?: number) {
     plane.drawMath([pointCoord[0] + 0.5, pointCoord[1]], `\\text{P}(${pointCoord[0]}, ${pointCoord[1]})`, { color: "green", scale: 1.3, dx: 0, dy: -5 });
 
     // Calculate points of the line
-    const Point1 = [-11, pointCoord[1] + m * (-11 - pointCoord[0])];
-    const Point2 = [11, pointCoord[1] + m * (11 - pointCoord[0])];
+    const Point1: Point2D = [-11, pointCoord[1] + m * (-11 - pointCoord[0])];
+    const Point2: Point2D = [11, pointCoord[1] + m * (11 - pointCoord[0])];
 
     // Draw the line
     plane.drawSegment(Point1, Point2, { strokeColor: "green", strokeWidth: 1 });
@@ -242,7 +241,6 @@ function drawExampleA1_2_2(pointCoordinates?: Point2D, slope?: number) {
  * Listens for changes in the lambda parameter and updates the graph.
  */
 function setupExampleA1_2_3Interactivity() {
-    declare const MathJax: any;
 
     const inputLambda = document.getElementById('input-exaA1_2_3lambda') as HTMLInputElement;
     const svg = document.getElementById('svgA1_2_3');
@@ -398,30 +396,51 @@ export const geometryDrawings = {
     },
 
     // ---------------------------------------------------------
-    // A1_4_1 — Circle: radius, diameter
+    // A1_4_1 — Circle: center, radius, diameter, chord
     // ---------------------------------------------------------
     "svgA1_4_1": (svg: SVGElement) => {
-        const plane = new CartesianPlane(svg, -10, 10, -10, 10);
+        const plane = new CartesianPlane(svg, -11, 11, -10, 10);
 
+        // Defines the center and radius of the circle
         const center: Point2D = [0, 0];
         const radius = 9;
 
+        //Draws the circle, center point, and label de center
         plane.drawCircunference(center, radius);
         plane.drawPoint(center, "green");
-        plane.drawMath(center, "\\text{C}", { color: "green", scale: 1.3, dx: -22, dy: -9 });
+        plane.drawMath(center, "O", { color: "green", scale: 1.3, dx: -22, dy: -9 });
 
-        const pointC = math.add(center, [radius, 0]) as Point2D;
+        // Calculates a point, A, on the cicunferenc. Draws it and label it
+        const pointA = math.add(center, [radius, 0]) as Point2D;
+        plane.drawPoint(pointA, "green");
+        plane.drawMath(pointA, "A", { color: "green", scale: 1.3, dx: 5, dy: -15 });
 
-        plane.drawSegment(center, pointC, { strokeColor: "brown", strokeWidth: 1 });
-
+        // Draws the radius to point A and label it
+        plane.drawSegment(center, pointA, { strokeColor: "brown", strokeWidth: 1 });
         const midpoint: Point2D = [
-            (center[0] + pointC[0]) / 2,
-            (center[1] + pointC[1]) / 2
+            (center[0] + pointA[0]) / 2,
+            (center[1] + pointA[1]) / 2
         ];
         plane.drawMath(midpoint, "r", { color: "brown", scale: 1.3, dx: 0, dy: -15 });
 
+        // Draws the diameter and label it
         plane.drawSegment([center[0], center[1] - radius], [center[0], center[1] + radius], { strokeColor: "blue", strokeWidth: 1 });
         plane.drawMath([center[0], 4], "d", { color: "blue", scale: 1.3, dx: 5, dy: 0 });
+
+        // Calculates two points, B and C, on the circumference. Draws B, C, chord between them and label it
+        const angle = Math.PI*3/4;
+        const pointB = math.add(center, [radius * Math.cos(angle), radius * Math.sin(angle)]) as Point2D;
+        plane.drawPoint(pointB, "green");
+        plane.drawMath(pointB, "B", { color: "green", scale: 1.3, dx: -20, dy: -15 });
+        const pointC = math.add(center, [radius * Math.cos(-angle), radius * Math.sin(-angle)]) as Point2D;
+        plane.drawPoint(pointC, "green");
+        plane.drawMath(pointC, "C", { color: "green", scale: 1.3, dx: -20, dy: 5 });
+        plane.drawSegment(pointB, pointC, { strokeColor: "purple", strokeWidth: 1 });
+        plane.drawMath([pointB[0], (pointB[1] + pointC[1]) / 2], "c", { color: "purple", scale: 1.5, dx: 3, dy: -15 });   
+        
+        // Draws an arc of the circle between points B and C and label it
+        plane.drawArc(center, pointB, pointC, radius, { strokeColor: "orange", strokeWidth: 1 });
+        plane.drawMath([- radius, 0], "s", { color: "orange", scale: 1.5, dx: -15, dy: -15 });
     }/*,
 
     // ---------------------------------------------------------

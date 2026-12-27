@@ -9,10 +9,8 @@ import MathJax from '../../components/MathJax.astro'; // Carga la librería Math
 
 <MathJax />
 
-
-# Anexo 1: Fundamentos Geométricos para la Física
-
-[Inicio](/) > [Geometría](#1-introducción)
+[Página de Inicio](/)
+# Anexo 1: Fundamentos Geométricos para la Física 
 
 ## 1. Introducción
 La física y la geometría son disciplinas inseparables. Mientras la primera busca comprender las leyes naturales que rigen el universo, la segunda proporciona el lenguaje y el marco estructural necesario para cuantificar el espacio donde ocurren estos fenómenos.
@@ -97,7 +95,6 @@ Muy útil cuando conocemos un punto concreto de la recta.
 {/* --- Initial values for A1_2_2 example --- */}
 export const exaA1_2_2P = [4, 7];
 export const exaA1_2_2m = 3;
-
 
 Veamos un ejemplo de ecuación de la recta en su forma punto-pendiente. Supongamos que tenemos una recta que  pasa por el punto P, de coordenadas (<input type="number" id="input-exaA1_2_2Px" value={exaA1_2_2P[0]} min="-10" max="10" style="width: 40px"/>, <input type="number" id="input-exaA1_2_2Py" value={exaA1_2_2P[1]} min="-10" max="10" style="width: 40px"/>), y tiene una pendiente <input type="number" id="input-exaA1_2_2m" value={exaA1_2_2m} min="-10" max="10" style="width: 40px"/>.
 
@@ -200,6 +197,7 @@ export const exaA1_2_3v_json = JSON.stringify(exaA1_2_3v);
     <figcaption><b>Figura 2.3</b>: Variación del vector posición de un punto en una recta en su forma paramétrica.</figcaption>
 </figure>  
 
+[Volver al inicio del capítulo](#anexo-1-fundamentos-geométricos-para-la-física)
 
 ## 3. El triángulo, Razones trigonométricas
 El triángulo es el polígono más simple y la unidad fundamental para la descomposición de casi cualquier magnitud física vectorial en el plano.
@@ -312,11 +310,12 @@ $$
 \frac{a}{\sin(A)} = \frac{b}{\sin(B)} = \frac{c}{\sin(C)} \tag{3.11}
 $$
 
+[Volver al inicio del capítulo](#anexo-1-fundamentos-geométricos-para-la-física)
 ## 4. El círculo
 El círculo es una de las figuras más presentes en la física, desde el estudio de las órbitas y motores hasta la propagación de ondas. Mientras que la **circunferencia** es la línea curva cerrada donde todos los puntos están a la misma distancia del centro, el **círculo** es la superficie contenida dentro de ella.
 
 **Definición de circunferencia**  
-El conjunto de puntos del plano que están a una distancia fija \(R > 0\) de un punto fijo \(\vec c = (h,k)\), llamado **centro**:
+El conjunto de puntos del plano que están a una distancia fija \(R > 0\) de un punto fijo $\vec c = (h,k)$, llamado **centro**:
 $$
 \lVert \vec r - \vec c \rVert = R, \quad \text{con } \vec r=(x,y). \tag{4.1}
 $$
@@ -325,7 +324,7 @@ $$
 Para describir un círculo y sus partes, utilizamos los siguientes conceptos:
 - **Radio ($r$):** Segmento que une el centro con cualquier punto de la circunferencia.
 - **Diámetro ($d$):** Segmento que une dos puntos de la circunferencia pasando por el centro. Su longitud es el doble del radio ($d = 2r$).
-- **Cuerda:** Segmento que une dos puntos de la circunferencia sin necesidad de pasar por el centro.
+- **Cuerda ($c$):** Segmento que une dos puntos de la circunferencia sin necesidad de pasar por el centro.
 - **Arco ($s$):** Porción de la circunferencia comprendida entre dos puntos.
 - **Sector circular:** "Porción de tarta" del círculo delimitada por dos radios y un arco.
 
