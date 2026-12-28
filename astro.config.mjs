@@ -9,7 +9,7 @@ import { rehypeVectorCanvas } from './src/plugins/rehype-vector-canvas.mjs';
 // https://astro.build/config
 export default defineConfig({
   site: 'https://malvaro71.github.io',
-  base: process.env.NODE_ENV === 'production' ? '/TheHouseOfPhi' : '/',
+  base: process.env.NODE_ENV === 'production' ? '/TheHouseOfPhi/' : '/',
 
   integrations: [
     mdx({

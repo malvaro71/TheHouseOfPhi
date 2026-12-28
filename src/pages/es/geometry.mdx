@@ -9,7 +9,7 @@ import MathJax from '../../components/MathJax.astro'; // Carga la librería Math
 
 <MathJax />
 
-[Página de Inicio](/)
+<a href={import.meta.env.BASE_URL + "es/"}>Página de Inicio</a>
 # Anexo 1: Fundamentos Geométricos para la Física 
 
 ## 1. Introducción
@@ -328,7 +328,7 @@ $$
 c^2 = a^2 + b^2 \tag{3.10}
 $$
 
-![Figura 3.3: Triángulo rectángulo con catetos a y b, e hipotenusa c.](/images/RightTriangle.svg)
+<img src={import.meta.env.BASE_URL + "images/RightTriangle.svg"} alt="Figura 3.3: Triángulo rectángulo con catetos a y b, e hipotenusa c." />
 
 #### **Distancia entre dos puntos**
 Aplicando el teorema de Pitágoras, calculamos la distancia entre dos puntos del plano:
@@ -411,7 +411,7 @@ $$
 
 El ángulo debe estar expresado en **radianes**: así, $\theta=s/r$ relaciona directamente la longitud del arco con el radio, sin factores de conversión adicionales.
 
-Esta relación también describe el camino seguido en una trayectoria circular. Para un tramo de radio $R$ recorrido sin invertir el sentido, el cambio de la coordenada curvilínea es $\Delta s=R\Delta\theta$, donde $\Delta\theta$ es el cambio angular acumulado durante ese tramo. La distancia recorrida es su valor absoluto, $\ell=|\Delta s|$; si el móvil cambia de sentido, se suman las longitudes de cada tramo. Esta distinción entre coordenada curvilínea y distancia recorrida se desarrolla en [Cinemática: coordenada curvilínea y distancia recorrida](/es/kinematics#3-coordenada-curvilínea-y-distancia-recorrida).
+Esta relación también describe el camino seguido en una trayectoria circular. Para un tramo de radio $R$ recorrido sin invertir el sentido, el cambio de la coordenada curvilínea es $\Delta s=R\Delta\theta$, donde $\Delta\theta$ es el cambio angular acumulado durante ese tramo. La distancia recorrida es su valor absoluto, $\ell=|\Delta s|$; si el móvil cambia de sentido, se suman las longitudes de cada tramo. Esta distinción entre coordenada curvilínea y distancia recorrida se desarrolla en <a href={import.meta.env.BASE_URL + "es/kinematics#3-coordenada-curvilínea-y-distancia-recorrida"}>Cinemática: coordenada curvilínea y distancia recorrida</a>.
 
 #### **Longitud de cuerda**
 Si trazamos el segmento recto que une los dos extremos $A$ y $B$ del arco anterior, obtenemos una **cuerda** de longitud $|\overline{AB}|$. Para calcularla a partir del radio $r$ y del ángulo central $\theta$ (con $0 \le \theta \le 2\pi$), podemos aprovechar la simetría del triángulo isósceles $\triangle OAB$ formado por los dos radios y la propia cuerda.

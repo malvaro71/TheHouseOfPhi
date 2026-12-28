@@ -14,7 +14,7 @@ import * as math from 'mathjs'; // Library for performing complex vector math op
 <VectorsExercisesScript />
 
 
-[Página de Inicio](/)
+<a href={import.meta.env.BASE_URL + "es/"}>Página de Inicio</a>
 
 # Vectores
 
@@ -94,7 +94,7 @@ El sistema de coordenadas cartesianas también se denomina **sistema de coordena
 
 En la Figura 1.4 (a), el eje z positivo se muestra sobre el plano que contiene los ejes x e y. El sistema que se muestra sigue la regla de la mano derecha. Si tomamos nuestra mano derecha y alineamos los dedos con el eje x positivo, luego dobla los dedos para que apunten en la dirección del eje y positivo, nuestro pulgar apunta en la dirección del eje z positivo. En este sitio web, siempre trabajamos con sistemas de coordenadas configurados de acuerdo con la regla de la mano derecha. Algunos sistemas siguen una regla de la mano izquierda, pero la regla de la mano derecha se considera la representación estándar.
 
-![Figura 4.2: (a) Sistema de coordenadas rectangulares tridimensionales con el eje x, el eje y y el eje z. (b) La regla de la mano derecha se utiliza para determinar la ubicación de los ejes de coordenadas en la norma Plano Cartesiano.](/images/3DCoordSystAndRightHandRule.svg)
+<img src={import.meta.env.BASE_URL + "images/3DCoordSystAndRightHandRule.svg"} alt="Figura 4.2: (a) Sistema de coordenadas rectangulares tridimensionales con el eje x, el eje y y el eje z. (b) La regla de la mano derecha se utiliza para determinar la ubicación de los ejes de coordenadas en la norma Plano Cartesiano." />
 
 Describimos un punto P en el sistema de coordenadas rectangulares tridimensionales con las coordenadas $(x_1, y_1, z_1)$. Cada coordenada describe cómo se alinea el punto con el eje correspondiente.
 
@@ -235,7 +235,7 @@ $$
 \text{proj}_v \vec w = \|\text{proj}_v \vec w\|\cdot\vec u_v \tag{11.1}
 $$
 
-De la definición de [coseno](/es/geometry#31-definición-de-seno-coseno-y-tangente) se deduce que la magnitud de este vector de proyección se puede calcular como:
+De la definición de <a href={import.meta.env.BASE_URL + "es/geometry#31-definición-de-seno-coseno-y-tangente"}>coseno</a> se deduce que la magnitud de este vector de proyección se puede calcular como:
 
 $$
 \|\text{proj}_v \vec w\| = \|\vec w\|\cos\theta \tag{11.2}

@@ -5,7 +5,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 <BaseLayout title="TheHouseOfPhi Cinemática">
     <header><h1>CINEMÁTICA</h1></header>
     <ul>
-        <li><a href="/index.html">Inicio</a></li>
+        <li><a href={import.meta.env.BASE_URL + "es/"}>Inicio</a></li>
         <li><a href="#Teoría">1. Teoría</a></li>
         <li><a href="#Ejercicios de cinemática">2. Ejercicios de cinemática</a></li>
     </ul>
@@ -854,6 +854,6 @@ import BaseLayout from "../layouts/BaseLayout.astro";
     </article>
     <!--Load the JavaScript file for the vectors page -->
     <script type="module">
-        import "/src/scripts/pages/kinematicsPage.js";
+        import "../scripts/pages/kinematicsPage.js";
     </script>
 </BaseLayout>

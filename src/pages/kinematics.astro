@@ -6,7 +6,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
     <header><h1>KINEMATICS</h1></header>
     <nav>
         <ul>
-            <li><a href="/index.html">Home</a></li>
+            <li><a href={import.meta.env.BASE_URL + "en/"}>Home</a></li>
             <li><a href="#Theory">1. Theory</a></li>
             <li><a href="#Kinematics Exercises">2. Kinematics Exercises</a></li>
         </ul>
@@ -872,6 +872,6 @@ import BaseLayout from "../layouts/BaseLayout.astro";
     </article>
     <!--Load the JavaScript file for the vectors page -->
     <script type="module">
-        import "/src/scripts/pages/kinematicsPage.js";
+        import "../scripts/pages/kinematicsPage.js";
     </script>
 </BaseLayout>

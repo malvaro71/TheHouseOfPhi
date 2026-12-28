@@ -5,15 +5,17 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="base-url" content={import.meta.env.BASE_URL}>
     <title>Redirecting...</title>
     <script is:inline>
         const savedLang = localStorage.getItem("preferredLang");
         const userLang = savedLang || navigator.language || navigator.userLanguage;
+        const baseUrl = document.querySelector('meta[name="base-url"]').content;
         
         if (userLang.startsWith("es")) {
-            window.location.href = "/es/";
+            window.location.href = `${baseUrl}es/`;
         } else {
-            window.location.href = "/en/";
+            window.location.href = `${baseUrl}en/`;
         }
     </script>
 </head>

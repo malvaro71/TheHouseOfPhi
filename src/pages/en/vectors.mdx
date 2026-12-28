@@ -13,7 +13,7 @@ import * as math from 'mathjs';
 <MathJax />
 <VectorsExercisesScript />
 
-[Home Page](/en/)
+<a href={import.meta.env.BASE_URL + "en/"}>Home Page</a>
 
 # Vectors
 
@@ -97,7 +97,7 @@ The Cartesian coordinate system is also called the **rectangular coordinate syst
 
 In Figure 4.2 (a), the positive z-axis is shown above the plane containing the x and y axes. The system shown follows the right-hand rule. If we take our right hand and align the fingers with the positive x-axis, then curl the fingers so they point in the direction of the positive y-axis, our thumb points in the direction of the positive z-axis. On this website, we always work with coordinate systems configured according to the right-hand rule. Some systems follow a left-hand rule, but the right-hand rule is considered the standard representation.
 
-![Figure 4.2: (a) Three-dimensional rectangular coordinate system with the x-axis, y-axis, and z-axis. (b) The right-hand rule is used to determine the location of the coordinate axes in the standard Cartesian Plane.](/images/3DCoordSystAndRightHandRule.svg)
+<img src={import.meta.env.BASE_URL + "images/3DCoordSystAndRightHandRule.svg"} alt="Figure 4.2: (a) Three-dimensional rectangular coordinate system with the x-axis, y-axis, and z-axis. (b) The right-hand rule is used to determine the location of the coordinate axes in the standard Cartesian Plane." />
 
 We describe a point P in the three-dimensional rectangular coordinate system with the coordinates $(x_1, y_1, z_1)$. Each coordinate describes how the point aligns with the corresponding axis.
 
@@ -238,7 +238,7 @@ $$
 \text{proj}_v \vec w = \|\text{proj}_v \vec w\|\cdot\vec u_v \tag{11.1}
 $$
 
-From the definition of [cosine](/en/geometry#31-definition-of-sine-cosine-and-tangent), it follows that the magnitude of this projection vector can be calculated as:
+From the definition of <a href={import.meta.env.BASE_URL + "en/geometry#31-definition-of-sine-cosine-and-tangent"}>cosine</a>, it follows that the magnitude of this projection vector can be calculated as:
 
 $$
 \| \text{proj}_v \vec w \| = \|\vec w\|\cos\theta \tag{11.2}
