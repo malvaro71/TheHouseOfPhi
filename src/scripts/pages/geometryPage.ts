@@ -497,6 +497,43 @@ export const geometryDrawings = {
         plane.drawMath([(T[0] + P[0])/2, (T[1] + P[1])/2], "\\tan\\theta", { color: "orange", scale: 1.1, dx: 5, dy: -15 });
         plane.drawArc([0, 0], [1, 0], P, 0.3, { strokeColor: "green" });
         plane.drawMath([0.28, 0.30], "\\theta", { color: "green", scale: 1.1 });
+    },
+
+    // ---------------------------------------------------------
+    // A1_4_3 — Arc length and central angle
+    // ---------------------------------------------------------
+    "svgA1_4_3": (svg: SVGElement) => {
+        const plane = new CartesianPlane(svg, -10, 10, -9.5, 10, 16);
+        const radius = 8;
+        const startAngle = Math.PI / 6;
+        const theta = (2 * Math.PI) / 3;
+        const endAngle = startAngle + theta;
+        const pointA: Point2D = [
+            radius * Math.cos(startAngle),
+            radius * Math.sin(startAngle)
+        ];
+        const pointB: Point2D = [
+            radius * Math.cos(endAngle),
+            radius * Math.sin(endAngle)
+        ];
+
+        plane.drawCircunference([0, 0], radius, { strokeColor: "brown" });
+        plane.drawSegment([0, 0], pointA, { strokeColor: "blue", strokeWidth: 1.5 });
+        plane.drawSegment([0, 0], pointB, { strokeColor: "green", strokeWidth: 1.5 });
+        plane.drawArc([0, 0], pointA, pointB, radius, { strokeColor: "orange", strokeWidth: 3 });
+        plane.drawAngle([0, 0], pointA, pointB, 1.3, "\\theta", { strokeColor: "green" }, { color: "green", scale: 1.2, dx: 0, dy: -12 });
+
+        plane.drawPoint([0, 0], "brown");
+        plane.drawMath([0, 0], "O", { color: "brown", dx: -18, dy: 8 });
+        plane.drawPoint(pointA, "blue");
+        plane.drawMath(pointA, "A", { color: "blue", dx: 7, dy: -10 });
+        plane.drawPoint(pointB, "green");
+        plane.drawMath(pointB, "B", { color: "green", dx: -20, dy: -10 });
+        plane.drawMath([
+            (radius * Math.cos(startAngle)) / 2,
+            (radius * Math.sin(startAngle)) / 2
+        ], "r", { color: "blue", dy: -12 });
+        plane.drawMath([0, radius + 0.5], "s", { color: "orange", scale: 1.2, dx: 0, dy: -8 });
     }/*,
 
     // ---------------------------------------------------------
