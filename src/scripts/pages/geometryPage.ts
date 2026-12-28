@@ -451,6 +451,50 @@ export const geometryDrawings = {
         // Draws an arc of the circle between points B and C and label it
         plane.drawArc(center, pointB, pointC, radius, { strokeColor: "orange", strokeWidth: 1 });
         plane.drawMath([- radius, 0], "s", { color: "orange", scale: 1.5, dx: -15, dy: -15 });
+    },
+
+    // ---------------------------------------------------------
+    // A1_4_2 — Unit circle: functions cos(θ), sin(θ), and tan(θ)
+    // ---------------------------------------------------------
+    "svgA1_4_2": (svg: SVGElement) => {
+        const plane = new CartesianPlane(svg, -1.2, 2.5, -1.2, 1.4, 100);
+        // A first-quadrant angle keeps the illustrated tangent length positive.
+        const theta = Math.PI / 3;
+        // On the unit circle, P=(cos(theta), sin(theta)); the tangent at P meets Ox at x=sec(theta).
+        const P: Point2D = [Math.cos(theta), Math.sin(theta)];
+        const T: Point2D = [1 / Math.cos(theta), 0];
+        const C: Point2D = [Math.cos(theta), 0];
+        // This direction is perpendicular to OP; extending it past P makes the tangent line visible.
+        const tangentDirection: Point2D = [-Math.sin(theta), Math.cos(theta)];
+        const tangentExtensionPoint: Point2D = [
+            P[0] + 0.45 * tangentDirection[0],
+            P[1] + 0.45 * tangentDirection[1]
+        ];
+
+        plane.drawAxes("y", "x", "O");
+        plane.drawCircunference([0, 0], 1, { strokeColor: "brown" });
+
+        plane.drawSegment([0, 0], P, { strokeColor: "brown", strokeWidth: 2 });
+        // The horizontal and vertical projections of P show cosine and sine, respectively.
+        plane.drawSegment([0, 0], [P[0], 0], { strokeColor: "blue", strokeWidth: 2 });
+        plane.drawSegment([P[0], 0], P, { strokeColor: "green", strokeWidth: 2 });
+        plane.drawSegment(T, tangentExtensionPoint, { strokeColor: "purple", strokeDasharray: "5,5" });
+        // For this acute angle, the tangent segment PT has length tan(theta).
+        plane.drawSegment(P, T, { strokeColor: "orange", strokeWidth: 2 });
+
+        plane.drawPoint(P, "brown");
+        plane.drawMath(P, "P", { color: "brown", dx: 7, dy: -12 });
+        plane.drawPoint(T, "orange");
+        plane.drawMath(T, "T", { color: "orange", dx: 6, dy: 8 });
+        plane.drawPoint(C, "blue");
+        plane.drawMath(C, "C", { color: "blue", dx: 4, dy: 6 });
+        
+        
+        plane.drawMath([0, 0], "\\cos\\theta", { color: "blue", scale: 1.1, dx: 4, dy: 7 });
+        plane.drawMath([P[0], P[1] / 2], "\\sin\\theta", { color: "green", scale: 1.1, dx: 5 });
+        plane.drawMath([T[0] + 0.08, 0.2], "\\tan\\theta", { color: "orange", scale: 1.1, dx: 5 });
+        plane.drawArc([0, 0], [1, 0], P, 0.3, { strokeColor: "green" });
+        plane.drawMath([0.28, 0.30], "\\theta", { color: "green", scale: 1.1 });
     }/*,
 
     // ---------------------------------------------------------

@@ -199,7 +199,7 @@ export const exaA1_2_3v_json = JSON.stringify(exaA1_2_3v);
 
 [Volver al inicio del capítulo](#anexo-1-fundamentos-geométricos-para-la-física)
 
-## 3. El triángulo, Razones trigonométricas
+## 3. El triángulo
 El triángulo es el polígono más simple y la unidad fundamental para la descomposición de casi cualquier magnitud física vectorial en el plano.
 
 ### 3.1. Elementos básicos del triángulo y nomenclatura
@@ -406,25 +406,44 @@ $$
 
 Esta relación solo es válida si el ángulo $\theta$ está expresado en **radianes**.
 
-### 4.4. Ecuaciones de la circunferencia
+### 4.4. Circunferencia goniométrica
+La **circunferencia goniométrica** es una circunferencia de radio unidad centrada en el origen. Para un ángulo $\theta$, el punto $P$ donde su lado final corta la circunferencia tiene coordenadas:
+$$
+P = (\cos\theta, \sin\theta). \tag{4.6}
+$$
+
+Así, el **coseno** es la coordenada horizontal de $P$ y el **seno** es su coordenada vertical:
+$$
+\cos\theta = x_P, \qquad \sin\theta = y_P. \tag{4.7}
+$$
+
+La **tangente** se obtiene como el cociente entre ambas coordenadas. Para un ángulo agudo, la recta tangente a la circunferencia en $P$ corta el semieje $Ox$ positivo en un punto $T$; la longitud del segmento $PT$ es $\tan\theta$:
+$$
+\tan\theta = \frac{\sin\theta}{\cos\theta}, \qquad \cos\theta \ne 0. \tag{4.8}
+$$
+En la figura, $T=(\sec\theta,0)$ y $PT=\tan\theta$. Para otros cuadrantes, el signo de la tangente depende de la orientación; la función no está definida para $\theta = \frac{\pi}{2} + k\pi$, con $k \in \mathbb{Z}$.
+
+![Figura 4.2: Seno, coseno y tangente en la circunferencia goniométrica.](vector:svgA1_4_2)
+
+### 4.5. Ecuaciones de la circunferencia
 
 ### **Ecuación canónica (cartesiana)**
 $$
-(x - h)^2 + (y - k)^2 = R^2. \tag{4.6}
+(x - h)^2 + (y - k)^2 = R^2. \tag{4.9}
 $$
 
 ### **Ecuación general (cartesiana)**
 $$
-x^2 + y^2 + D x + E y + F = 0, \tag{4.7}
+x^2 + y^2 + D x + E y + F = 0, \tag{4.10}
 $$
 que se lleva a la forma canónica completando cuadrados:
 $$
-(x - h)^2 + (y - k)^2 = R^2,\qquad h = -\tfrac{D}{2}, \quad k = -\tfrac{E}{2}, \quad R^2 = h^2 + k^2 - F \tag{4.8}
+(x - h)^2 + (y - k)^2 = R^2,\qquad h = -\tfrac{D}{2}, \quad k = -\tfrac{E}{2}, \quad R^2 = h^2 + k^2 - F \tag{4.11}
 $$
 
 ### **Forma vectorial**
 $$
-\lVert \vec r - \vec c \rVert^2 = R^2,\qquad \vec r=(x,y),\; \vec c=(h,k) \tag{4.9}
+\lVert \vec r - \vec c \rVert^2 = R^2,\qquad \vec r=(x,y),\; \vec c=(h,k) \tag{4.12}
 $$
 
 ### **Ecuación paramétrica de la circunferencia**
