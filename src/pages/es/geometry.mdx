@@ -149,7 +149,7 @@ $$
 x = A_x + \lambda v_x \\
 y = A_y + \lambda v_y
 \end{cases}
-\quad \lambda \in \mathbb{R}
+\quad \lambda \in \mathbb{R} \tag{2.7}
 $$
 
 Cada valor de `λ` genera un punto distinto de la recta.
@@ -176,6 +176,7 @@ $$
         y = ${exaA1_2_3A[1]} + \\lambda\\cdot(${exaA1_2_3v[1]})
     \\end{cases}
     \\quad \\lambda \\in \\mathbb{R}
+\tag{2.8}
 $$
 `}
 
@@ -424,12 +425,13 @@ Aplicando la definición de seno en uno de estos triángulos rectángulos:
 
 $$
 \sin\left(\frac{\theta}{2}\right) = \frac{|\overline{AB}|/2}{r} = \frac{|\overline{AB}|}{2r}
+\tag{4.6}
 $$
 
 Despejando $|\overline{AB}|$, obtenemos la **longitud de la cuerda**:
 
 $$
-|\overline{AB}| = 2r \sin\left(\frac{\theta}{2}\right) \tag{4.6}
+|\overline{AB}| = 2r \sin\left(\frac{\theta}{2}\right) \tag{4.7}
 $$
 
 ![Figura 4.4: Cuerda $|\overline{AB}|$ subtendida por el ángulo central $\theta$ y descomposición en dos triángulos rectángulos.](vector:svgA1_4_4)
@@ -452,7 +454,7 @@ $$
              = |\overline{PC}|,\\
 \cos\theta &= \frac{|\overline{OC}|}{|\overline{OP}|}
              = |\overline{OC}|.
-\end{aligned} \tag{4.6}
+\end{aligned} \tag{4.8}
 $$
 
 Además, $\angle OPT=90^\circ$, por lo que $OP\perp PT$ y la recta $PT$ es tangente a la circunferencia en $P$. Los triángulos rectángulos $\triangle OCP$ y $\triangle OPT$ son semejantes:
@@ -466,7 +468,7 @@ Como $OP=1$, en esta circunferencia unidad el valor de la tangente coincide num�
 $$
 \tan\theta = \frac{|\overline{PC}|}{|\overline{OC}|}
             = \frac{|\overline{PT}|}{|\overline{OP}|}
-            = |\overline{PT}|,\qquad 0<\theta<\frac{\pi}{2}. \tag{4.7}
+            = |\overline{PT}|,\qquad 0<\theta<\frac{\pi}{2}. \tag{4.9}
 $$
 
 Esta interpretación visual ayuda a evitar confusiones en física:
@@ -478,14 +480,14 @@ Esta interpretación visual ayuda a evitar confusiones en física:
 La figura anterior muestra las razones para un ángulo agudo. Para definir las **funciones trigonométricas**, dejamos que $\theta$ recorra cualquier valor real (en radianes) y observamos el punto $P$ que determina su lado final en la circunferencia unidad. Si sus coordenadas son $P=(P_x,P_y)$, definimos:
 $$
 P=(P_x,P_y)=(\cos\theta,\sin\theta),\qquad
-\cos\theta=P_x,\quad \sin\theta=P_y,\quad \theta\in\mathbb{R}. \tag{4.8}
+\cos\theta=P_x,\quad \sin\theta=P_y,\quad \theta\in\mathbb{R}. \tag{4.10}
 $$
 Así, $\sin,\cos:\mathbb{R}\to[-1,1]$ asignan a cada ángulo las coordenadas vertical y horizontal de $P$, respectivamente. Al recorrer todos los cuadrantes, estas coordenadas pueden ser negativas; por eso las funciones no representan siempre longitudes.
 
 La tangente se define como el cociente entre las funciones seno y coseno, y su dominio excluye los ángulos para los que $\cos\theta=0$:
 $$
 \tan\theta=\frac{\sin\theta}{\cos\theta}
-           =\frac{P_y}{P_x},\qquad \cos\theta\ne0. \tag{4.9}
+           =\frac{P_y}{P_x},\qquad \cos\theta\ne0. \tag{4.11}
 $$
 Por tanto, $\tan\theta$ no está definida cuando $\theta=\frac{\pi}{2}+k\pi$, con $k\in\mathbb{Z}$.
 
@@ -495,29 +497,73 @@ $$
 \frac{Q_x}{R}=\cos\theta,\qquad
 \frac{Q_y}{R}=\sin\theta,\qquad
 Q=(R\cos\theta,R\sin\theta),\qquad
-\frac{Q_y}{Q_x}=\tan\theta,\quad \cos\theta\ne0. \tag{4.10}
+\frac{Q_y}{Q_x}=\tan\theta,\quad \cos\theta\ne0. \tag{4.12}
 $$
 Así, seno y coseno son las proyecciones relativas al radio, mientras que la tangente es el cociente entre las proyecciones vertical y horizontal. En una circunferencia de radio $R$, la longitud del segmento desde el punto de tangencia hasta el eje $Ox$ es $R\tan\theta$ para un ángulo agudo; solo en la circunferencia unidad coincide con el valor numérico de $\tan\theta$.
+
+#### **Coordenadas polares**
+La relación anterior ($Q = (R\cos\theta, R\sin\theta)$) nos permite introducir un segundo sistema de referencia fundamental en física: las **coordenadas polares**. En lugar de localizar un punto del plano mediante dos distancias perpendiculares $(x, y)$, podemos determinarlo de forma unívoca usando su distancia al origen y la dirección en la que se encuentra:
+
+$$
+P = (r, \theta) \tag{4.13}
+$$
+
+donde:
+- **$r \ge 0$** es la **coordenada radial** (o radio vector): la distancia desde el origen $O$ (llamado *polo*) hasta el punto $P$.
+- **$\theta$** es la **coordenada angular** (o ángulo polar): el ángulo medido en sentido antihorario desde el semieje positivo $Ox$ (llamado *eje polar*) hasta el segmento $OP$. Habitualmente se toma $\theta \in [0, 2\pi)$ o $\theta \in (-\pi, \pi]$.
+
+##### **Conversión entre coordenadas polares y cartesianas**
+A partir del triángulo rectángulo que proyecta el radio $r$ sobre los ejes cartesianos, las relaciones de paso entre ambos sistemas son directas:
+
+- **De polares $(r, \theta)$ a cartesianas $(x, y)$:**
+$$
+\begin{cases}
+x = r\cos\theta \\
+y = r\sin\theta
+\end{cases} \tag{4.14}
+$$
+
+- **De cartesianas $(x, y)$ a polares $(r, \theta)$:**
+Aplicando el teorema de Pitágoras y la definición de tangente:
+$$
+r = \sqrt{x^2 + y^2}, \qquad \tan\theta = \frac{y}{x} \quad (x \ne 0) \tag{4.15}
+$$
+
+> ⚠️ **Cuidado con el cuadrante al calcular $\theta$:** La función inversa $\arctan(y/x)$ solo devuelve ángulos en el intervalo $(-\pi/2, \pi/2)$ (cuadrantes I y IV). Si el punto se encuentra en el cuadrante II o III ($x < 0$), deberás sumar $\pi$ radianes ($180^\circ$) al resultado para obtener el ángulo correcto (en programación y cálculo se suele emplear la función $\text{atan2}(y, x)$).
+
+##### **Vectores unitarios en coordenadas polares**
+En física resulta muy útil definir dos vectores unitarios ligados a la posición del punto $P$:
+- **$\hat{u}_r$ (radial):** apunta en la dirección en la que aumenta $r$ (alejándose del origen).
+- **$\hat{u}_\theta$ (transversal o acimutal):** es perpendicular a $\hat{u}_r$ y apunta en el sentido en que aumenta $\theta$ (antihorario).
+
+Expresados en la base cartesiana fija $(\hat{i}, \hat{j})$, estos vectores dependen del ángulo $\theta$:
+$$
+\begin{aligned}
+\hat{u}_r &= \cos\theta\,\hat{i} + \sin\theta\,\hat{j}, \\
+\hat{u}_\theta &= -\sin\theta\,\hat{i} + \cos\theta\,\hat{j}.
+\end{aligned} \tag{4.16}
+$$
+A diferencia de $\hat{i}$ y $\hat{j}$, los vectores $\hat{u}_r$ y $\hat{u}_\theta$ **giran junto con el punto** cuando este se mueve, lo que simplifica enormemente la descripción de movimientos circulares, órbitas planetarias y fuerzas centrales (como la gravedad o la interacción electrostática), donde el vector posición se escribe simplemente como $\vec{r} = r\,\hat{u}_r$.
 
 ### 4.6. Ecuaciones de la circunferencia
 
 ### **Ecuación canónica (cartesiana)**
 $$
-(x - h)^2 + (y - k)^2 = R^2. \tag{4.11}
+(x - h)^2 + (y - k)^2 = R^2. \tag{4.17}
 $$
 
 ### **Ecuación general (cartesiana)**
 $$
-x^2 + y^2 + D x + E y + F = 0, \tag{4.12}
+x^2 + y^2 + D x + E y + F = 0, \tag{4.18}
 $$
 que se lleva a la forma canónica completando cuadrados:
 $$
-(x - h)^2 + (y - k)^2 = R^2,\qquad h = -\tfrac{D}{2}, \quad k = -\tfrac{E}{2}, \quad R^2 = h^2 + k^2 - F \tag{4.13}
+(x - h)^2 + (y - k)^2 = R^2,\qquad h = -\tfrac{D}{2}, \quad k = -\tfrac{E}{2}, \quad R^2 = h^2 + k^2 - F \tag{4.19}
 $$
 
 ### **Forma vectorial**
 $$
-\lVert \vec r - \vec c \rVert^2 = R^2,\qquad \vec r=(x,y),\; \vec c=(h,k) \tag{4.14}
+\lVert \vec r - \vec c \rVert^2 = R^2,\qquad \vec r=(x,y),\; \vec c=(h,k) \tag{4.20}
 $$
 
 ### **Ecuación paramétrica de la circunferencia**
@@ -558,11 +604,13 @@ La **parábola** es la cónica más directamente vinculada a fenómenos de refle
 Esta condición métrica puede escribirse como:
 $$
 \lVert \vec r - \vec f \rVert = \frac{|\vec n \cdot \vec r + d|}{\lVert \vec n \rVert}.
+\tag{5.1}
 $$
 
 Cuando elegimos un sistema de ejes adecuado (foco en $(p,0)$, directriz en $x=-p$), esta definición adopta la conocida forma **canónica**:
 $$
 y^2 = 4px.
+\tag{5.2}
 $$
 
 La parábola aparece en numerosos contextos físicos:
@@ -579,11 +627,13 @@ La parábola aparece en numerosos contextos físicos:
 La **elipse** es quizá la cónica más relevante para la física gravitatoria. Se define por la condición de que la **suma de las distancias** a dos focos $\vec f_1,\vec f_2$ es constante:
 $$
 \lVert \vec r - \vec f_1 \rVert + \lVert \vec r - \vec f_2 \rVert = 2a.
+\tag{5.3}
 $$
 
 Este comportamiento métrico se traduce, al elegir ejes principales, en la ecuación canónica:
 $$
 \frac{x^2}{a^2} + \frac{y^2}{b^2} = 1,
+\tag{5.4}
 $$
 con focos situados en $(\pm c,0)$ y relación entre parámetros dada por $c^2 = a^2 - b^2$.
 
@@ -600,11 +650,13 @@ Su presencia en Física es extensa:
 La **hipérbola** complementa la familia de cónicas asociándose a situaciones donde existe un exceso de energía que permite trayectorias de escape. Su definición métrica establece que la **diferencia de distancias** a dos focos es constante:
 $$
 \big|\lVert\vec r - \vec f_1\rVert - \lVert\vec r - \vec f_2\rVert \big| = 2a.
+\tag{5.5}
 $$
 
 Con los ejes alineados, su ecuación canónica es:
 $$
 \frac{x^2}{a^2} - \frac{y^2}{b^2} = 1,
+\tag{5.6}
 $$
 y sus asíntotas vienen dadas por las rectas $y = \pm (b/a)\, x$.
 
@@ -626,6 +678,7 @@ Aunque las parábolas, elipses e hipérbolas parezcan objetos muy distintos, tod
 Más allá de su origen geométrico, todas pueden transformarse entre sí mediante **cambios de coordenadas** adecuados. Si una cónica está dada en un sistema arbitrario, es posible llevarla a su forma canónica mediante rotación y traslación:
 $$
 \vec r = R\,\vec r' + \vec r_c,
+\tag{5.7}
 $$
 donde $R$ es una matriz de rotación y $\vec r_c$ un vector de traslación. Este procedimiento revela la estructura fundamental de la cónica independientemente de su orientación o posición.
 
@@ -652,19 +705,19 @@ Si consideramos el triángulo vectorial formado por $\vec V(t)$, $\vec V(t + \De
 Consideremos el ángulo Δθ entre $\vec V(t)$ y $\vec V(t + \Delta t)$. En el triángulo isósceles, los ángulos opuestos a los lados iguales (adyacentes a $\Delta \vec V$) son iguales, llamémoslos α. La suma de los ángulos internos de un triángulo es $\pi$ radianes:
 
 $$
-2\alpha + \Delta\theta = \pi \eqtag{5.5}
+2\alpha + \Delta\theta = \pi \tag{5.8}
 $$
 
 De donde obtenemos:
 
 $$
-\alpha = \frac{(\pi - \Delta\theta)}{2} = \frac{\pi}{2} - \frac{\Delta\theta}{2} \eqtag{5.6}
+\alpha = \frac{(\pi - \Delta\theta)}{2} = \frac{\pi}{2} - \frac{\Delta\theta}{2} \tag{5.9}
 $$
 
 Ahora, analicemos el límite cuando el intervalo de tiempo Δt tiende a cero (Δt → 0, y por tanto Δθ → 0). En este límite, $\Delta \vec V$ se convierte en el diferencial $d\vec V$, y Δθ se convierte en dθ. El ángulo α se aproxima a:
 
 $$
-\alpha \rightarrow \frac{\pi}{2} - 0 = \frac{\pi}{2} \text{ radianes o } 90^\circ. \eqtag{5.7}
+\alpha \rightarrow \frac{\pi}{2} - 0 = \frac{\pi}{2} \text{ radianes o } 90^\circ. \tag{5.10}
 $$
 
 Esto implica que, en el límite infinitesimal, el ángulo entre el vector de cambio $d\vec V$ y el vector original $\vec V(t)$ tiende a 90 grados. Es decir, la variación infinitesimal $d\vec V$ es perpendicular al vector $\vec V(t)$. Como la derivada $d\vec V/dt$ (que representa la tasa de variación temporal) tiene la misma dirección que $d\vec V$, concluimos geométricamente que la tasa de variación temporal de $\vec V(t)$ es perpendicular a $\vec V(t)$ en cada instante, siempre que el módulo de $\vec V(t)$ se mantenga constante.
@@ -673,46 +726,46 @@ Esto implica que, en el límite infinitesimal, el ángulo entre el vector de cam
 Para una demostración analítica más general, consideremos un vector $\vec V(t)$ en tres dimensiones (la demostración es igualmente válida en dos dimensiones), expresado en componentes cartesianas:
 
 $$
-\vec V(t) = V_x(t) \mathbf{i} + V_y(t) \mathbf{j} + V_z(t) \mathbf{k} \tag{5.8}
+\vec V(t) = V_x(t) \mathbf{i} + V_y(t) \mathbf{j} + V_z(t) \mathbf{k} \tag{5.11}
 $$
 
 La condición de módulo constante $|\vec V(t)| = C$ = constante, se expresa como:
 
 $$
-|\vec V(t)|^2 = V_x(t)^2 + V_y(t)^2 + V_z(t)^2 = C^2 \tag{5.9}
+|\vec V(t)|^2 = V_x(t)^2 + V_y(t)^2 + V_z(t)^2 = C^2 \tag{5.12}
 $$
 
 Para que esta condición se mantenga en el tiempo, la derivada temporal de $|\vec V(t)|^2$ debe ser cero. Derivamos ambos lados de la ecuación con respecto al tiempo, utilizando la regla de la cadena:
 
 $$
-\frac{d}{dt} (|\vec V(t)|^2) = \frac{d}{dt} (C^2) \tag{5.10}
+\frac{d}{dt} (|\vec V(t)|^2) = \frac{d}{dt} (C^2) \tag{5.13}
 $$
 $$
-\frac{d}{dt} (V_x(t)^2 + V_y(t)^2 + V_z(t)^2) = 0 \tag{5.11}
+\frac{d}{dt} (V_x(t)^2 + V_y(t)^2 + V_z(t)^2) = 0 \tag{5.14}
 $$
 
 Aplicando la regla de la cadena a cada término:
 
 $$
-2V_x(t) \frac{dV_x(t)}{dt} + 2V_y(t) \frac{dV_y(t)}{dt} + 2V_z(t) \frac{dV_z(t)}{dt} = 0 \tag{5.12}
+2V_x(t) \frac{dV_x(t)}{dt} + 2V_y(t) \frac{dV_y(t)}{dt} + 2V_z(t) \frac{dV_z(t)}{dt} = 0 \tag{5.15}
 $$
 
 Dividiendo por 2 y reordenando:
 
 $$
-V_x(t) \frac{dV_x(t)}{dt} + V_y(t) \frac{dV_y(t)}{dt} + V_z(t) \frac{dV_z(t)}{dt} = 0 \tag{5.13}
+V_x(t) \frac{dV_x(t)}{dt} + V_y(t) \frac{dV_y(t)}{dt} + V_z(t) \frac{dV_z(t)}{dt} = 0 \tag{5.16}
 $$
 
 El lado izquierdo de esta ecuación es precisamente el producto escalar del vector $\vec V(t)$ con su derivada temporal $\displaystyle\frac{d\vec V}{dt}$
 
 $$
-\vec V(t) \cdot \frac{d\vec V(t)}{dt} = \left( V_x(t), V_y(t), V_z(t) \right) \cdot \left( \frac{dV_x(t)}{dt}, \frac{dV_y(t)}{dt}, \frac{dV_z(t)}{dt} \right) = V_x(t) \frac{dV_x(t)}{dt} + V_y(t) \frac{dV_y(t)}{dt} + V_z(t) \frac{dV_z(t)}{dt} \tag{5.14}
+\vec V(t) \cdot \frac{d\vec V(t)}{dt} = \left( V_x(t), V_y(t), V_z(t) \right) \cdot \left( \frac{dV_x(t)}{dt}, \frac{dV_y(t)}{dt}, \frac{dV_z(t)}{dt} \right) = V_x(t) \frac{dV_x(t)}{dt} + V_y(t) \frac{dV_y(t)}{dt} + V_z(t) \frac{dV_z(t)}{dt} \tag{5.17}
 $$
 
 Por lo tanto, la condición de módulo constante $|\vec V(t)| = C$ implica que:
 
 $$
-\vec V(t) \cdot \frac{d\vec V(t)}{dt} = 0 \tag{5.15}
+\vec V(t) \cdot \frac{d\vec V(t)}{dt} = 0 \tag{5.18}
 $$
 
 Esto demuestra analíticamente que **el vector $\vec V(t)$ y su derivada temporal $\displaystyle\frac{d\vec V(t)}{dt}$ son siempre perpendiculares entre sí**, bajo la condición de que el módulo de $\vec V(t)$ se mantenga constante. Este resultado es válido para cualquier vector con módulo constante, no solo para vectores de posición.
