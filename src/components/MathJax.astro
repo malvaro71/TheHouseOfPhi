@@ -1,4 +1,11 @@
 ---
 ---
-<!-- Cargar MathJax para renderizado dinámico en SVGs. Sin 'async' para asegurar que cargue antes que los scripts del canvas -->
+<!-- Load MathJax for dynamic SVG rendering. Keep it synchronous so canvas scripts wait for it. -->
+<script is:inline>
+    window.MathJax = {
+        options: {
+            enableMenu: false
+        }
+    };
+</script>
 <script is:inline id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
