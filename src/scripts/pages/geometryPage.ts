@@ -534,6 +534,62 @@ export const geometryDrawings = {
             (radius * Math.sin(startAngle)) / 2
         ], "r", { color: "blue", dy: -12 });
         plane.drawMath([0, radius + 0.5], "s", { color: "orange", scale: 1.2, dx: 0, dy: -8 });
+    },
+
+    // ---------------------------------------------------------
+    // A1_4_4 — Chord length and central angle
+    // ---------------------------------------------------------
+    "svgA1_4_4": (svg: SVGElement) => {
+        const plane = new CartesianPlane(svg, -10, 10, -9.5, 10, 16);
+        const radius = 8;
+        const startAngle = Math.PI / 4;
+        const theta = (2 * Math.PI) / 4;
+        const endAngle = startAngle + theta;
+        const pointA: Point2D = [
+            radius * Math.cos(startAngle),
+            radius * Math.sin(startAngle)
+        ];
+        const pointB: Point2D = [
+            radius * Math.cos(endAngle),
+            radius * Math.sin(endAngle)
+        ];
+        const Midpoint: Point2D = [pointA[0] + (pointB[0] - pointA[0]) / 2, pointA[1] + (pointB[1] - pointA[1]) / 2];
+
+        // Draw the circunference
+        plane.drawCircunference([0, 0], radius, { strokeColor: "brown" });
+        
+        // Draw and label points A and B
+        plane.drawPoint(pointA, "green");
+        plane.drawMath(pointA, "A", { color: "green", dx: 7, dy: -10 });
+        plane.drawPoint(pointB, "green");
+        plane.drawMath(pointB, "B", { color: "green", dx: -20, dy: -10 });
+        
+        // Draw segments OA and OB
+        plane.drawSegment([0, 0], pointA, { strokeColor: "green", strokeWidth: 1.5 });
+        plane.drawSegment([0, 0], pointB, { strokeColor: "green", strokeWidth: 1.5 });
+
+        // Draw and label the arc AB
+        plane.drawSegment(pointA, pointB, { strokeColor: "orange", strokeWidth: 1.5 });
+        plane.drawMath([0, radius - 0.5], "\\overline{AB}", { color: "orange", scale: 1.2, dx: -9, dy: 6 });
+
+        // Draw de segment OM (midpoint of AB)
+        plane.drawSegment([0, 0], Midpoint, { strokeColor: "green", strokeWidth: 1.5, strokeDasharray: "5,5"  });
+       
+        // Draw and label the angle theta/2
+        plane.drawAngle([0, 0], pointA, Midpoint, 1.3, "\\theta /2", { strokeColor: "green" }, { color: "green", scale: 1, dx: -6, dy: -16 });
+
+        // Draw right angle symbol at midpoint of AB
+        plane.drawRightAngle(Midpoint, [Midpoint[0], -Midpoint[1]], [pointA[0] - Midpoint[0], 0], 1 ,{ strokeColor: "green" });
+
+        // Draw and label circunference center
+        plane.drawPoint([0, 0], "brown");
+        plane.drawMath([0, 0], "O", { color: "brown", dx: -18, dy: 8 });
+
+        // Label the radius
+        plane.drawMath([
+            (radius * Math.cos(startAngle)) / 2,
+            (radius * Math.sin(startAngle)) / 2
+        ], "r", { color: "green", scale: 1.2, dy: 3 });   
     }/*,
 
     // ---------------------------------------------------------

@@ -412,6 +412,33 @@ El ángulo debe estar expresado en **radianes**: así, $\theta=s/r$ relaciona di
 
 Esta relación también describe el camino seguido en una trayectoria circular. Para un tramo de radio $R$ recorrido sin invertir el sentido, el cambio de la coordenada curvilínea es $\Delta s=R\Delta\theta$, donde $\Delta\theta$ es el cambio angular acumulado durante ese tramo. La distancia recorrida es su valor absoluto, $\ell=|\Delta s|$; si el móvil cambia de sentido, se suman las longitudes de cada tramo. Esta distinción entre coordenada curvilínea y distancia recorrida se desarrolla en [Cinemática: coordenada curvilínea y distancia recorrida](/es/kinematics#3-coordenada-curvilínea-y-distancia-recorrida).
 
+#### **Longitud de cuerda**
+Si trazamos el segmento recto que une los dos extremos $A$ y $B$ del arco anterior, obtenemos una **cuerda** de longitud $|\overline{AB}|$. Para calcularla a partir del radio $r$ y del ángulo central $\theta$ (con $0 \le \theta \le 2\pi$), podemos aprovechar la simetría del triángulo isósceles $\triangle OAB$ formado por los dos radios y la propia cuerda.
+
+Si dividimos el ángulo central $\theta$ por la mitad mediante la altura trazada desde el centro $O$ hasta el punto medio de la cuerda, el triángulo isósceles queda dividido en dos triángulos rectángulos iguales. En cada uno de ellos:
+- La **hipotenusa** es el radio $r$.
+- El **ángulo agudo** en el vértice $O$ es $\theta/2$.
+- La longitud del **cateto opuesto** a ese ángulo es la mitad de la cuerda, $|\overline{AB}|/2$.
+
+Aplicando la definición de seno en uno de estos triángulos rectángulos:
+
+$$
+\sin\left(\frac{\theta}{2}\right) = \frac{|\overline{AB}|/2}{r} = \frac{|\overline{AB}|}{2r}
+$$
+
+Despejando $|\overline{AB}|$, obtenemos la **longitud de la cuerda**:
+
+$$
+|\overline{AB}| = 2r \sin\left(\frac{\theta}{2}\right) \tag{4.6}
+$$
+
+![Figura 4.4: Cuerda $|\overline{AB}|$ subtendida por el ángulo central $\theta$ y descomposición en dos triángulos rectángulos.](vector:svgA1_4_4)
+
+Algunas observaciones útiles para su uso en física:
+- **Unidades del ángulo:** A diferencia de la longitud de arco ($s = \theta \cdot r$), en la que $\theta$ debe ir obligatoriamente en radianes, la fórmula de la cuerda es válida tanto en radianes como en grados sexagesimales (siempre que la función seno se evalúe en la unidad correspondiente).
+- **Caso límite (el diámetro):** Cuando $\theta = \pi \text{ rad}$ ($180^\circ$), $\sin(\pi/2) = 1$ y la fórmula recupera la longitud del diámetro, $c = 2r$.
+- **Aproximación de ángulos pequeños:** Cuando $\theta$ es muy pequeño (expresado en radianes), se cumple $\sin(\theta/2) \approx \theta/2$, por lo que $c \approx r\theta = s$. Esta equivalencia entre la cuerda (el desplazamiento recto) y el arco (la trayectoria curva) es clave para estudiar movimientos circulares y oscilaciones en intervalos infinitesimales.
+
 ### 4.4. Circunferencia goniométrica: interpretación geométrica
 La **circunferencia goniométrica** tiene radio unidad y centro en el origen. Para visualizar las razones trigonométricas, consideremos el ángulo agudo $\theta$ representado en la figura. El punto $P$ está en la circunferencia, $C$ es su proyección perpendicular sobre $Ox$ y $T$ es el punto donde la tangente en $P$ corta el semieje positivo $Ox$.
 
