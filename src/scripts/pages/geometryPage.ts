@@ -481,6 +481,8 @@ export const geometryDrawings = {
         plane.drawSegment(T, tangentExtensionPoint, { strokeColor: "purple", strokeDasharray: "5,5" });
         // For this acute angle, the tangent segment PT has length tan(theta).
         plane.drawSegment(P, T, { strokeColor: "orange", strokeWidth: 2 });
+        plane.drawRightAngle(P, [-P[0], -P[1]], [T[0] - P[0], T[1] - P[1]], 0.12, { strokeColor: "orange" });
+        plane.drawRightAngle(C, [-C[0], 0], [0, P[1]], 0.12, { strokeColor: "blue" });
 
         plane.drawPoint(P, "brown");
         plane.drawMath(P, "P", { color: "brown", dx: 7, dy: -12 });
@@ -491,8 +493,8 @@ export const geometryDrawings = {
         
         
         plane.drawMath([0, 0], "\\cos\\theta", { color: "blue", scale: 1.1, dx: 4, dy: 7 });
-        plane.drawMath([P[0], P[1] / 2], "\\sin\\theta", { color: "green", scale: 1.1, dx: 5 });
-        plane.drawMath([T[0] + 0.08, 0.2], "\\tan\\theta", { color: "orange", scale: 1.1, dx: 5 });
+        plane.drawMath([P[0], P[1] / 2], "\\sin\\theta", { color: "green", scale: 1.1, dx: 5, dy: -5 });
+        plane.drawMath([(T[0] + P[0])/2, (T[1] + P[1])/2], "\\tan\\theta", { color: "orange", scale: 1.1, dx: 5, dy: -15 });
         plane.drawArc([0, 0], [1, 0], P, 0.3, { strokeColor: "green" });
         plane.drawMath([0.28, 0.30], "\\theta", { color: "green", scale: 1.1 });
     }/*,

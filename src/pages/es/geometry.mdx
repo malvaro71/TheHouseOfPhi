@@ -406,8 +406,38 @@ $$
 
 Esta relación solo es válida si el ángulo $\theta$ está expresado en **radianes**.
 
-### 4.4. Circunferencia goniométrica
-La **circunferencia goniométrica** es una circunferencia de radio unidad centrada en el origen. Para un ángulo $\theta$, el punto $P$ donde su lado final corta la circunferencia tiene coordenadas:
+### 4.4. Circunferencia goniométrica y recta tangente
+La **circunferencia goniométrica** es una circunferencia de radio unidad centrada en el origen. Vamos usar esta circunferencia para estudiar las funciones trigonométricas seno, coseno y tangente de un ángulo $\theta$.
+
+![Figura 4.2: Seno, coseno y tangente en la circunferencia goniométrica.](vector:svgA1_4_2)
+
+En esta figura se observa el triángulo rectángulo $\triangle OPQ$, donde $\overline{OP}$ es la hipotenusa y $|\overline{OP}|=1$ ya que coincide con el radio de la circunferencia. , el cateto adyacente $\overline{OQ}$ (coseno) y el cateto opuesto $\overline{PQ}$ (seno). La tangente se representa como la longitud del segmento que une el punto de tangencia con el eje $Ox$.
+
+Aplicando las definiciones de seno y coseno en el apartado [3.3](#33-razones-trigonométricas-en-el-triángulo-rectángulo), tenemos que:
+
+$$
+\sin \theta = \frac{\text{cateto opuesto}}{\text{hipotenusa}} = \frac{|\overline{PC}|}{|\overline{OP}|}  = \frac{|\overline{PC}|}{1}= |\overline{PQ}| \tag{4.6}
+$$
+
+$$
+\cos \theta = \frac{\text{cateto adyacente}}{\text{hipotenusa}} = \frac{|\overline{OC}|}{|\overline{OP}|} = \frac{|\overline{OC}|}{1} = |\overline{OC}| \tag{4.7}
+$$
+
+Por otra parte, observamos que los triángulos $\triangle OPC$ y $\triangle OPT$ son semejantes, ya que comparten el ángulo $\theta$ y ambos tienen un ángulo recto. Por lo tanto, sus lados correspondientes son proporcionales:
+
+$$
+\frac{|\overline{PC}|}{|\overline{OC}|} = \frac{|\overline{PT}|}{|\overline{OP}|}.
+$$
+
+Entonces, aplicando la definición de tangente, obtenemos:
+$$
+\tan \theta = \frac{\text{cateto opuesto}}{\text{cateto adyacente}} = \frac{|\overline{PC}|}{|\overline{OC}|}= \frac{|\overline{PT}|}{|\overline{OP}|}= |\overline{PT}|\tag{4.8}
+$$
+
+Como $\angle OPT=90^\circ$, $OP\perp PT$. Por tanto, la recta que pasa por (P) y (T) es tangente a la circunferencia en (P).
+De esta manera, llegamos a la conclusión de que la recta tangente a la circunferencia goniométrica en el punto $P$ es aquella que contiene al segmento $PT$.
+
+Para un ángulo $\theta$, el punto $P$ donde su lado final corta la circunferencia tiene coordenadas:
 $$
 P = (\cos\theta, \sin\theta). \tag{4.6}
 $$
@@ -423,7 +453,7 @@ $$
 $$
 En la figura, $T=(\sec\theta,0)$ y $PT=\tan\theta$. Para otros cuadrantes, el signo de la tangente depende de la orientación; la función no está definida para $\theta = \frac{\pi}{2} + k\pi$, con $k \in \mathbb{Z}$.
 
-![Figura 4.2: Seno, coseno y tangente en la circunferencia goniométrica.](vector:svgA1_4_2)
+
 
 ### 4.5. Ecuaciones de la circunferencia
 
