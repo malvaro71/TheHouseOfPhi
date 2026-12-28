@@ -217,10 +217,47 @@ $$
 
 ![Figura 3.1: Triángulo ABC con sus vértices, lados y ángulos.](vector:svgA1_3_1)
 
-#### **Semejanza de triángulos**
-Dos triángulos son semejantes si tienen ángulos iguales y lados proporcionales. Esta propiedad es vital en física para resolver problemas de óptica, sombras y diagramas de fuerzas mediante razones de proporcionalidad.
+### 3.2. Semejanza de triángulos
+La semejanza de triángulos es una herramienta fundamental en física para resolver problemas de óptica geométrica, proyección de sombras, escalas y diagramas de fuerzas mediante razones de proporcionalidad, sin necesidad de recurrir siempre a funciones trigonométricas.
 
-### 3.2 Razones trigonométricas en el triángulo rectángulo
+#### **Definición**
+Dos triángulos $\triangle ABC$ y $\triangle A'B'C'$ son **semejantes** (lo que se escribe $\triangle ABC \sim \triangle A'B'C'$) si tienen exactamente la misma forma, aunque puedan tener distinto tamaño o estar rotados/reflejados en el espacio. Formalmente, esto ocurre cuando se cumplen dos condiciones:
+1. Sus ángulos correspondientes son iguales:
+   $$\hat A = \hat A', \quad \hat B = \hat B', \quad \hat C = \hat C'$$
+2. Sus lados correspondientes (los opuestos a los mismos ángulos) son proporcionales.
+
+En la práctica, basta con comprobar cualquiera de los **criterios de semejanza** para asegurar que dos triángulos son semejantes; el más habitual en física es el **criterio AA (ángulo–ángulo)**: si dos triángulos comparten dos ángulos iguales, el tercer ángulo también será igual (por la ecuación 3.1) y, por tanto, son semejantes.
+
+#### **Razón de semejanza**
+El cociente constante entre las longitudes de dos lados correspondientes cualesquiera de dos triángulos semejantes se denomina **razón de semejanza**, y suele representarse por $k$:
+
+$$
+\frac{a'}{a} = \frac{b'}{b} = \frac{c'}{c} = k \tag{3.2}
+$$
+
+Esta constante $k$ actúa como un **factor de escala lineal**:
+- Si $k > 1$, el triángulo $\triangle A'B'C'$ es una ampliación del original $\triangle ABC$.
+- Si $0 < k < 1$, el triángulo $\triangle A'B'C'$ es una reducción.
+- Si $k = 1$, ambos triángulos tienen el mismo tamaño y son **congruentes** (iguales).
+
+La misma razón de proporcionalidad $k$ se mantiene para cualquier otra longitud lineal homóloga de ambos triángulos, como sus alturas ($h' = k \cdot h$) o sus perímetros ($P' = k \cdot P$).
+
+#### **Relación entre las áreas de dos triángulos semejantes**
+Como el área de un triángulo es una magnitud bidimensional que depende del producto de dos longitudes (su base y su altura), al escalar ambas dimensiones por un factor $k$, el área no se multiplica por $k$, sino por su cuadrado:
+
+$$
+A' = \frac{b' \cdot h'}{2} = \frac{(k \cdot b) \cdot (k \cdot h)}{2} = k^2 \left(\frac{b \cdot h}{2}\right) = k^2 \cdot A
+$$
+
+Por tanto, **la razón entre las áreas de dos triángulos semejantes es igual al cuadrado de la razón de semejanza**:
+
+$$
+\frac{A'}{A} = k^2 \tag{3.3}
+$$
+
+Esta relación es un caso particular de una ley de escala muy frecuente en física: cuando un sistema se escala linealmente por un factor $k$, sus longitudes varían como $k$, sus superficies (como áreas de secciones transversales o la iluminación según la ley del inverso del cuadrado) varían como $k^2$, y sus volúmenes lo hacen como $k^3$.
+
+### 3.3. Razones trigonométricas en el triángulo rectángulo
 En un triángulo rectángulo, las relaciones entre los ángulos y las longitudes de sus lados no son arbitrarias; se rigen por proporciones constantes denominadas **razones trigonométricas**. Estas razones permiten determinar distancias inaccesibles y son la base de la descomposición de vectores.
 
 #### **Definición de seno, coseno y tangente**
@@ -230,7 +267,7 @@ Considerando un triángulo rectángulo y uno cualquiera de sus dos ángulos agud
  - **Cateto opuesto ($c_o$):** El lado que se encuentra frente al ángulo $\theta$.
  - **Cateto contiguo o adyacente ($c_a$):** El lado que forma parte del ángulo $\theta$ (junto a la hipotenusa).
 
-![Figura 3.1: Posición del cateto contiguo o adyacente y del cateto opuesto, respecto del ángulo θ.](vector:svgA1_3_2)
+![Figura 3.2: Posición del cateto contiguo o adyacente y del cateto opuesto, respecto del ángulo θ.](vector:svgA1_3_2)
 
 #### ⚠️ **Importante: Los catetos dependen del ángulo elegido**
 Es crucial entender que los términos "opuesto" y "contiguo" **no son fijos**; dependen enteramente de qué ángulo agudo estemos utilizando como referencia.
@@ -242,15 +279,15 @@ Si en lugar del ángulo $\theta$ (en la base) usáramos el otro ángulo agudo (e
 Las razones principales (respecto al ángulo elegido, $\theta$) se definen como:
 
 $$
-\sin \theta = \frac{\text{cateto opuesto}}{\text{hipotenusa}} = \frac{c_o}{h} \tag{3.2}
+\sin \theta = \frac{\text{cateto opuesto}}{\text{hipotenusa}} = \frac{c_o}{h} \tag{3.4}
 $$
 
 $$
-\cos \theta = \frac{\text{cateto contiguo}}{\text{hipotenusa}} = \frac{c_a}{h} \tag{3.3}
+\cos \theta = \frac{\text{cateto contiguo}}{\text{hipotenusa}} = \frac{c_a}{h} \tag{3.5}
 $$
 
 $$
-\tan \theta = \frac{\text{cateto opuesto}}{\text{cateto contiguo}} = \frac{c_o}{c_a} \tag{3.4}
+\tan \theta = \frac{\text{cateto opuesto}}{\text{cateto contiguo}} = \frac{c_o}{c_a} \tag{3.6}
 $$
 
 Podemos imaginar las razones trigonométricas como "factores de escala": el **coseno** nos indica qué fracción de la hipotenusa se proyecta sobre el eje horizontal, mientras que el **seno** indica qué fracción se proyecta sobre el eje vertical. La **tangente**, por su parte, define la pendiente o inclinación de la hipotenusa respecto a la base.
@@ -260,17 +297,17 @@ Existen relaciones matemáticas que siempre se cumplen, independientemente del t
 
 - **Identidad pitagórica:** Derivada directamente del Teorema de Pitágoras, es la identidad más importante de la trigonometría:
 $$
-\sin^2 \theta + \cos^2 \theta = 1 \tag{3.5}
+\sin^2 \theta + \cos^2 \theta = 1 \tag{3.7}
 $$
 
 - **Relación entre razones:** La tangente puede expresarse siempre como el cociente entre el seno y el coseno:
 $$
-\tan \theta = \frac{\sin \theta}{\cos \theta} \tag{3.6}
+\tan \theta = \frac{\sin \theta}{\cos \theta} \tag{3.8}
 $$
 
 - **Ángulos complementarios:** Dado que la suma de los ángulos agudos en un triángulo rectángulo es 90º, se cumple que el seno de un ángulo es igual al coseno de su complementario:
 $$
-\sin \theta = \cos(90^\circ - \theta) \tag{3.7}
+\sin \theta = \cos(90^\circ - \theta) \tag{3.9}
 $$
 
 #### **Aplicaciones**
@@ -279,43 +316,42 @@ En física, la trigonometría no es solo una herramienta de cálculo, sino un m�
 - **Planos inclinados:** Es fundamental para descomponer la fuerza del peso ($P = mg$) en una componente paralela al plano ($mg \sin \theta$) que genera movimiento, y una componente normal ($mg \cos \theta$) que genera rozamiento.
 - **Descomposición de fuerzas:** Cualquier fuerza ejercida con un ángulo inclinado (como la tensión de una cuerda) se divide en una componente horizontal y una vertical mediante el uso de seno y coseno.
 
-### 3.3. Teorema de Pitágoras
+### 3.4. Teorema de Pitágoras
 Establece que en un triángulo rectángulo, el cuadrado de la hipotenusa ($c$) es igual a la suma de los cuadrados de los catetos ($a$ y $b$):
 
 El **teorema de Pitágoras** establece que en cualquier triángulo rectángulo $\triangle ABC$, donde $c$ es la longitud de la hipotenusa y $a$ y $b$ son las longitudes de los catetos,
 
 $$
-c^2 = a^2 + b^2 \tag{3.8}
+c^2 = a^2 + b^2 \tag{3.10}
 $$
 
-![Figura 3.2: Triángulo rectángulo con catetos a y b, e hipotenusa c.](/images/RightTriangle.svg)
+![Figura 3.3: Triángulo rectángulo con catetos a y b, e hipotenusa c.](/images/RightTriangle.svg)
 
 #### **Distancia entre dos puntos**
 Aplicando el teorema de Pitágoras, calculamos la distancia entre dos puntos del plano:
 $$
-AB = \sqrt{(x_2 - x_1)^2 + (y_2 - y_1)^2} \tag{3.9}
+AB = \sqrt{(x_2 - x_1)^2 + (y_2 - y_1)^2} \tag{3.11}
 $$
 Este cálculo aparece continuamente en Física: distancias entre posiciones, magnitudes de desplazamientos, longitudes de trayectorias idealizadas, etc.
 
-### 3.4. Teorema del seno y teorema del coseno
+### 3.5. Teorema del seno y teorema del coseno
 Cuando el triángulo no es rectángulo, utilizamos relaciones más generales para determinar lados o ángulos desconocidos.
 
 **Teorema del Coseno:** Se aplica cuando conocemos dos lados y el ángulo que forman ($C$). Es la base de la ley del paralelogramo en la suma de vectores.
 $$
-c^2 = a^2 + b^2 - 2ab \cdot \cos(C) \tag{3.10}
+c^2 = a^2 + b^2 - 2ab \cdot \cos(C) \tag{3.12}
 $$
 
 **Teorema del Seno:** Establece la proporción entre los lados y los senos de sus ángulos opuestos:
 $$
-\frac{a}{\sin(A)} = \frac{b}{\sin(B)} = \frac{c}{\sin(C)} \tag{3.11}
+\frac{a}{\sin(A)} = \frac{b}{\sin(B)} = \frac{c}{\sin(C)} \tag{3.13}
 $$
 
 [Volver al inicio del capítulo](#anexo-1-fundamentos-geométricos-para-la-física)
 ## 4. El círculo
 El círculo es una de las figuras más presentes en la física, desde el estudio de las órbitas y motores hasta la propagación de ondas. Mientras que la **circunferencia** es la línea curva cerrada donde todos los puntos están a la misma distancia del centro, el **círculo** es la superficie contenida dentro de ella.
 
-**Definición de circunferencia**  
-El conjunto de puntos del plano que están a una distancia fija \(R > 0\) de un punto fijo $\vec c = (h,k)$, llamado **centro**:
+Definimos la **circunferencia** como el conjunto de puntos del plano que están a una distancia fija \(R > 0\) de un punto fijo $\vec c = (h,k)$, llamado **centro**:
 $$
 \lVert \vec r - \vec c \rVert = R, \quad \text{con } \vec r=(x,y). \tag{4.1}
 $$

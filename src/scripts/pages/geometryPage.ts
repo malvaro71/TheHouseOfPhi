@@ -341,26 +341,35 @@ export const geometryDrawings = {
     // ---------------------------------------------------------
     "svgA1_3_1": (svg: SVGElement) => {
         const plane = new CartesianPlane(svg, -3, 15, -3, 15);
+        // Define triangle vertices
+        const A: Point2D = [0, 0];
+        const B: Point2D = [6, 12];
+        const C: Point2D = [14, 4];
 
-        // Triangle segments
-        plane.drawSegment([0, 0], [6, 12], { strokeColor: "brown", strokeWidth: 1 });
-        plane.drawSegment([6, 12], [14, 4], { strokeColor: "brown", strokeWidth: 1 });
-        plane.drawSegment([14, 4], [0, 0], { strokeColor: "brown", strokeWidth: 1 });
+        // Draw points for vertices
+        plane.drawPoint(A, "orange");
+        plane.drawPoint(B, "orange");
+        plane.drawPoint(C, "orange");
 
-        // Vertices
-        plane.drawMath([0, 0], "\\text{A}", { color: "brown", scale: 1.3, dx: -16, dy: -3 });
-        plane.drawMath([6, 12], "\\text{B}", { color: "brown", scale: 1.3, dx: 1, dy: -16 });
-        plane.drawMath([14, 4], "\\text{C}", { color: "brown", scale: 1.3, dx: 1, dy: -1 });
+        // Label vertices
+        plane.drawMath(A, "\\text{A}", { color: "orange", scale: 1.3, dx: -16, dy: -1 });
+        plane.drawMath(B, "\\text{B}", { color: "orange", scale: 1.3, dx: -6, dy: -20 });
+        plane.drawMath(C, "\\text{C}", { color: "orange", scale: 1.3, dx: 3, dy: -6 });
 
-        // Midpoints
-        const midAB: Point2D = [3, 6];
-        const midBC: Point2D = [10, 8];
-        const midCA: Point2D = [7, 2];
+        // Draw triangle segments
+        plane.drawSegment(A, B, { strokeColor: "brown", strokeWidth: 1 });
+        plane.drawSegment(B, C, { strokeColor: "brown", strokeWidth: 1 });
+        plane.drawSegment(C, A, { strokeColor: "brown", strokeWidth: 1 });
 
-        // Side labels
+        // Calculate midpoints
+        const midAB: Point2D = math.add(A, math.multiply(0.5, math.subtract(B, A))) as Point2D;
+        const midBC: Point2D = math.add(B, math.multiply(0.5, math.subtract(C, B))) as Point2D;
+        const midCA: Point2D = math.add(C, math.multiply(0.5, math.subtract(A, C))) as Point2D;
+
+        // Label sides
+        plane.drawMath(midBC, "\\text{a}", { color: "brown", scale: 1.3, dx: 3, dy: -10 });
+        plane.drawMath(midCA, "\\text{b}", { color: "brown", scale: 1.3, dx: 1, dy: 3 });
         plane.drawMath(midAB, "\\text{c}", { color: "brown", scale: 1.3, dx: -16, dy: -3 });
-        plane.drawMath(midBC, "\\text{a}", { color: "brown", scale: 1.3, dx: 1, dy: -1 });
-        plane.drawMath(midCA, "\\text{b}", { color: "brown", scale: 1.3, dx: 1, dy: -1 });
 
         // Angle arcs
         plane.drawArc([0, 0], midCA, midAB, 2, { strokeColor: "green", strokeWidth: 1 });
