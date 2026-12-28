@@ -292,6 +292,8 @@ $$
 
 Podemos imaginar las razones trigonométricas como "factores de escala": el **coseno** nos indica qué fracción de la hipotenusa se proyecta sobre el eje horizontal, mientras que el **seno** indica qué fracción se proyecta sobre el eje vertical. La **tangente**, por su parte, define la pendiente o inclinación de la hipotenusa respecto a la base.
 
+Por la semejanza de triángulos, estas razones dependen solo del ángulo $\theta$, no del tamaño del triángulo. Aquí $\theta$ es agudo. En el apartado 4.4 usaremos la circunferencia goniométrica para visualizar estas relaciones; después, en el 4.5, definiremos seno, coseno y tangente como funciones del ángulo.
+
 #### **Identidades fundamentales**
 Existen relaciones matemáticas que siempre se cumplen, independientemente del tamaño del triángulo:
 
@@ -406,74 +408,85 @@ $$
 
 Esta relación solo es válida si el ángulo $\theta$ está expresado en **radianes**.
 
-### 4.4. Circunferencia goniométrica y recta tangente
-La **circunferencia goniométrica** es una circunferencia de radio unidad centrada en el origen. Vamos usar esta circunferencia para estudiar las funciones trigonométricas seno, coseno y tangente de un ángulo $\theta$.
+### 4.4. Circunferencia goniométrica: interpretación geométrica
+La **circunferencia goniométrica** tiene radio unidad y centro en el origen. Para visualizar las razones trigonométricas, consideremos el ángulo agudo $\theta$ representado en la figura. El punto $P$ está en la circunferencia, $C$ es su proyección perpendicular sobre $Ox$ y $T$ es el punto donde la tangente en $P$ corta el semieje positivo $Ox$.
 
 ![Figura 4.2: Seno, coseno y tangente en la circunferencia goniométrica.](vector:svgA1_4_2)
 
-En esta figura se observa el triángulo rectángulo $\triangle OPQ$, donde $\overline{OP}$ es la hipotenusa y $|\overline{OP}|=1$ ya que coincide con el radio de la circunferencia. , el cateto adyacente $\overline{OQ}$ (coseno) y el cateto opuesto $\overline{PQ}$ (seno). La tangente se representa como la longitud del segmento que une el punto de tangencia con el eje $Ox$.
-
-Aplicando las definiciones de seno y coseno en el apartado [3.3](#33-razones-trigonométricas-en-el-triángulo-rectángulo), tenemos que:
+El triángulo rectángulo $\triangle OCP$ tiene hipotenusa $OP=1$. Aplicando las razones definidas en el apartado 3.3:
 
 $$
-\sin \theta = \frac{\text{cateto opuesto}}{\text{hipotenusa}} = \frac{|\overline{PC}|}{|\overline{OP}|}  = \frac{|\overline{PC}|}{1}= |\overline{PQ}| \tag{4.6}
+\begin{aligned}
+\sin\theta &= \frac{|\overline{PC}|}{|\overline{OP}|}
+             = |\overline{PC}|,\\
+\cos\theta &= \frac{|\overline{OC}|}{|\overline{OP}|}
+             = |\overline{OC}|.
+\end{aligned} \tag{4.6}
 $$
 
-$$
-\cos \theta = \frac{\text{cateto adyacente}}{\text{hipotenusa}} = \frac{|\overline{OC}|}{|\overline{OP}|} = \frac{|\overline{OC}|}{1} = |\overline{OC}| \tag{4.7}
-$$
-
-Por otra parte, observamos que los triángulos $\triangle OPC$ y $\triangle OPT$ son semejantes, ya que comparten el ángulo $\theta$ y ambos tienen un ángulo recto. Por lo tanto, sus lados correspondientes son proporcionales:
+Además, $\angle OPT=90^\circ$, por lo que $OP\perp PT$ y la recta $PT$ es tangente a la circunferencia en $P$. Los triángulos rectángulos $\triangle OCP$ y $\triangle OPT$ son semejantes:
 
 $$
-\frac{|\overline{PC}|}{|\overline{OC}|} = \frac{|\overline{PT}|}{|\overline{OP}|}.
+\frac{|\overline{PC}|}{|\overline{OC}|}
+= \frac{|\overline{PT}|}{|\overline{OP}|}.
 $$
 
-Entonces, aplicando la definición de tangente, obtenemos:
+Como $OP=1$, en esta circunferencia unidad el valor de la tangente coincide numéricamente con la longitud del segmento $PT$:
 $$
-\tan \theta = \frac{\text{cateto opuesto}}{\text{cateto adyacente}} = \frac{|\overline{PC}|}{|\overline{OC}|}= \frac{|\overline{PT}|}{|\overline{OP}|}= |\overline{PT}|\tag{4.8}
-$$
-
-Como $\angle OPT=90^\circ$, $OP\perp PT$. Por tanto, la recta que pasa por (P) y (T) es tangente a la circunferencia en (P).
-De esta manera, llegamos a la conclusión de que la recta tangente a la circunferencia goniométrica en el punto $P$ es aquella que contiene al segmento $PT$.
-
-Para un ángulo $\theta$, el punto $P$ donde su lado final corta la circunferencia tiene coordenadas:
-$$
-P = (\cos\theta, \sin\theta). \tag{4.6}
+\tan\theta = \frac{|\overline{PC}|}{|\overline{OC}|}
+            = \frac{|\overline{PT}|}{|\overline{OP}|}
+            = |\overline{PT}|,\qquad 0<\theta<\frac{\pi}{2}. \tag{4.7}
 $$
 
-Así, el **coseno** es la coordenada horizontal de $P$ y el **seno** es su coordenada vertical:
-$$
-\cos\theta = x_P, \qquad \sin\theta = y_P. \tag{4.7}
-$$
+Esta interpretación visual ayuda a evitar confusiones en física:
+- **Plano inclinado:** si $\theta$ es la inclinación del plano, el peso se descompone en una componente paralela $mg\sin\theta$ y una normal $mg\cos\theta$.
+- **Componentes de un vector:** para un vector de módulo $A$ que forma un ángulo $\theta$ con $Ox$, sus componentes son $A_x=A\cos\theta$ y $A_y=A\sin\theta$.
+- **Movimiento circular:** las proyecciones de la posición sobre los ejes permiten entender cómo cambian sus coordenadas al variar el ángulo.
 
-La **tangente** se obtiene como el cociente entre ambas coordenadas. Para un ángulo agudo, la recta tangente a la circunferencia en $P$ corta el semieje $Ox$ positivo en un punto $T$; la longitud del segmento $PT$ es $\tan\theta$:
+### 4.5. Funciones trigonométricas y coordenadas
+La figura anterior muestra las razones para un ángulo agudo. Para definir las **funciones trigonométricas**, dejamos que $\theta$ recorra cualquier valor real (en radianes) y observamos el punto $P$ que determina su lado final en la circunferencia unidad. Si sus coordenadas son $P=(P_x,P_y)$, definimos:
 $$
-\tan\theta = \frac{\sin\theta}{\cos\theta}, \qquad \cos\theta \ne 0. \tag{4.8}
+P=(P_x,P_y)=(\cos\theta,\sin\theta),\qquad
+\cos\theta=P_x,\quad \sin\theta=P_y,\quad \theta\in\mathbb{R}. \tag{4.8}
 $$
-En la figura, $T=(\sec\theta,0)$ y $PT=\tan\theta$. Para otros cuadrantes, el signo de la tangente depende de la orientación; la función no está definida para $\theta = \frac{\pi}{2} + k\pi$, con $k \in \mathbb{Z}$.
+Así, $\sin,\cos:\mathbb{R}\to[-1,1]$ asignan a cada ángulo las coordenadas vertical y horizontal de $P$, respectivamente. Al recorrer todos los cuadrantes, estas coordenadas pueden ser negativas; por eso las funciones no representan siempre longitudes.
 
+La tangente se define como el cociente entre las funciones seno y coseno, y su dominio excluye los ángulos para los que $\cos\theta=0$:
+$$
+\tan\theta=\frac{\sin\theta}{\cos\theta}
+           =\frac{P_y}{P_x},\qquad \cos\theta\ne0. \tag{4.9}
+$$
+Por tanto, $\tan\theta$ no está definida cuando $\theta=\frac{\pi}{2}+k\pi$, con $k\in\mathbb{Z}$.
 
+#### **Extensión a una circunferencia de radio cualquiera**
+Consideremos ahora una circunferencia de centro $O$ y radio $R>0$, y un punto $Q=(Q_x,Q_y)$ que forma el mismo ángulo $\theta$. Por semejanza con el triángulo correspondiente de la circunferencia unidad, las coordenadas se escalan por el factor $R$:
+$$
+\frac{Q_x}{R}=\cos\theta,\qquad
+\frac{Q_y}{R}=\sin\theta,\qquad
+Q=(R\cos\theta,R\sin\theta),\qquad
+\frac{Q_y}{Q_x}=\tan\theta,\quad \cos\theta\ne0. \tag{4.10}
+$$
+Así, seno y coseno son las proyecciones relativas al radio, mientras que la tangente es el cociente entre las proyecciones vertical y horizontal. En una circunferencia de radio $R$, la longitud del segmento desde el punto de tangencia hasta el eje $Ox$ es $R\tan\theta$ para un ángulo agudo; solo en la circunferencia unidad coincide con el valor numérico de $\tan\theta$.
 
-### 4.5. Ecuaciones de la circunferencia
+### 4.6. Ecuaciones de la circunferencia
 
 ### **Ecuación canónica (cartesiana)**
 $$
-(x - h)^2 + (y - k)^2 = R^2. \tag{4.9}
+(x - h)^2 + (y - k)^2 = R^2. \tag{4.11}
 $$
 
 ### **Ecuación general (cartesiana)**
 $$
-x^2 + y^2 + D x + E y + F = 0, \tag{4.10}
+x^2 + y^2 + D x + E y + F = 0, \tag{4.12}
 $$
 que se lleva a la forma canónica completando cuadrados:
 $$
-(x - h)^2 + (y - k)^2 = R^2,\qquad h = -\tfrac{D}{2}, \quad k = -\tfrac{E}{2}, \quad R^2 = h^2 + k^2 - F \tag{4.11}
+(x - h)^2 + (y - k)^2 = R^2,\qquad h = -\tfrac{D}{2}, \quad k = -\tfrac{E}{2}, \quad R^2 = h^2 + k^2 - F \tag{4.13}
 $$
 
 ### **Forma vectorial**
 $$
-\lVert \vec r - \vec c \rVert^2 = R^2,\qquad \vec r=(x,y),\; \vec c=(h,k) \tag{4.12}
+\lVert \vec r - \vec c \rVert^2 = R^2,\qquad \vec r=(x,y),\; \vec c=(h,k) \tag{4.14}
 $$
 
 ### **Ecuación paramétrica de la circunferencia**
