@@ -16,7 +16,7 @@ declare const MathJax: any;
  * Sets up interactivity for example about parametric equation of a line,
  * Given the basepoint A and the director vector v.
  */
-function setupExampleA1_2_1Interactivity() {
+function A1_2_1Interactivity() {
 
     // Get input fields where the user enters values
     const inputPx = document.getElementById('input-exaA1_2_1Px') as HTMLInputElement;
@@ -88,7 +88,8 @@ function drawsvgA1_2_1(pointCoordinates?: Point2D) {
 
     // Set up the Cartesian plane, adjusting boundaries so vectors remain visible
     // The input value has been limited to a defined range
-    const plane = new CartesianPlane(svg, -11, 11, -11, 11);
+    // Reserve room on the right for the dynamic point-coordinate label.
+    const plane = new CartesianPlane(svg, -12, 16, -11, 11);
     plane.drawAxes("Y", "X", "O"); // Draw X and Y axes and mark origin
 
     // Draw labels for each of the four quadrants (I, II, III, IV)
@@ -534,7 +535,7 @@ export const geometryDrawings = {
 function runAllDrawings() {
     ensureSharedMarkerDefs();
     drawsvgA1_2_1();
-    setupExampleA1_2_1Interactivity();
+    A1_2_1Interactivity();
     drawExampleA1_2_2();
     setupExempleA1_2_2Interactivity();
     drawsvgA1_2_3();
