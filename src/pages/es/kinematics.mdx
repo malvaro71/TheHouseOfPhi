@@ -44,14 +44,14 @@ A continuación iremos desarrollando cada uno de estos conceptos con calma.
 
 ### 1.1. Bloques fundamentales del capítulo
 Este capítulo se organiza en los siguientes bloques de consulta:
-- **[Vector de posición y trayectoria](#2-movimiento-y-trayectoria).**
+- **[Vector de posición y trayectoria](#2-vector-de-posición-y-trayectoria).**
 - **[Coordenada curvilínea y distancia recorrida](#3-coordenada-curvilínea-y-distancia-recorrida).**
 - **[Vector Desplazamiento](#4-vector-desplazamiento).**
 - **[Velocidad](#5-velocidad).**
 - **[Aceleración](#6-aceleración).**
-- **[Cinemática de algunos tipos de Movimiento](#6-cinemática-de-algunos-tipos-de-movimiento).**
+- **[Cinemática de algunos tipos de Movimiento](#7-cinemática-de-algunos-tipos-de-movimiento).**
 
-## 2 Vector de posición y trayectoria
+## 2. Vector de posición y trayectoria
 
 Para situar un punto material en el espacio, primero hay que fijar un sistema de coordenadas. Existen varias opciones —como el cartesiano, el polar o el cilíndrico—; en el capítulo de vectores ya vimos el [sistema de coordenadas cartesianas](./vectors/#4-sistema-de-coordenadas-cartesianas), que será nuestra referencia habitual aquí.
 
@@ -85,7 +85,7 @@ Como veremos más adelante, esa misma curva puede expresarse mediante la ecuaci�
 
 [Volver al inicio del capítulo](#cinemática)
 
-## 3 Coordenada curvilínea y distancia recorrida
+## 3. Coordenada curvilínea y distancia recorrida
 Cuando ya conocemos la forma de la trayectoria, podemos medir dónde está el móvil sobre ella eligiendo un origen $O$ y un sentido positivo. A esa medida escalar con signo la llamamos **coordenada curvilínea, $s(t)$**: su valor absoluto indica la distancia a lo largo del arco desde $O$, y su signo señala si queda en el sentido positivo o en el contrario.
 
 Si disponemos de la descripción geométrica de la curva, podemos parametrizarla con $s$ mediante una función vectorial, que llamaremos $\vec \rho(s)$ para no mezclarla con $\vec r(t)$: cada valor de $s$ nos devuelve el vector de posición del punto correspondiente sobre la trayectoria. Esta función recoge la geometría del camino, al margen del ritmo al que se recorra.
@@ -121,7 +121,7 @@ En la práctica, para obtener $\vec r(t_2)$ tenemos dos caminos: calcularlo a pa
 
 [Volver al inicio del capítulo](#cinemática)
 
-## 4 Vector Desplazamiento
+## 4. Vector Desplazamiento
 Para resumir el cambio neto de posición del punto material entre dos instantes $t_1$ y $t_2$, definimos el **vector desplazamiento, $\Delta \vec r$**, como el vector que va desde la posición en $t_1$ hasta la posición en $t_2$.
 
 Así:
@@ -173,10 +173,9 @@ En la figura 5.1 observamos que el vector $\Delta \vec r$ se apoya en una **seca
 
 A modo de contraste con el ejemplo del coche de la sección 3, entre $t = 0$ y $t_2$ la variación neta de coordenada curvilínea es $\Delta s = 15 - 0 = 15\text{ km}$, frente a una distancia total recorrida de $\ell = 65\text{ km}$ (donde la cota $\|\Delta \vec r\| \le |\Delta s|$ ya no mide el recorrido acumulado con retroceso).
 
-
 [Volver al inicio del capítulo](#cinemática)
 
-## 5 Velocidad
+## 5. Velocidad
 Saber dónde está el móvil en cada instante ya nos permite anticipar su movimiento. Ahora introducimos la **velocidad**, la magnitud que nos ayuda a responder qué va a ocurrir con su posición en los instantes siguientes.
 
 Supongamos que un punto material $P$ pasa, en un intervalo $\Delta t$, desde la posición $\vec r(t_1)$ hasta $\vec r(t_2)$.
@@ -269,6 +268,154 @@ $$
 \vec v = v\,\hat \tau \tag{5.9} 
 $$
 
+[Volver al inicio del capítulo](#cinemática)
 
+## 6. Aceleración
+**Aceleración**, en general, es la variación de la velocidad en un intervalo de tiempo. Al ser la velocidad una magnitud vectorial, la aceleración será distinta de cero siempre que la velocidad varíe en su módulo, su dirección o su sentido.
+
+Para determinar el movimiento de una partícula, es necesario saber **cómo varía la aceleración en el tiempo**. Para ello introducimos los conceptos de **aceleración media** y **aceleración instantánea**.
+
+**Aceleración media.** Representa cuánto cambia la velocidad por unidad de tiempo en un intervalo dado; es decir, el vector que resulta de dividir la variación de velocidad entre el intervalo temporal considerado:
+
+$$ 
+\vec a_{med} = \frac{\Delta\vec v}{\Delta t} = \frac{\Delta v_x}{\Delta t}\,\hat\imath +  \frac{\Delta v_y}{\Delta t}\,\hat\jmath +  \frac{\Delta v_z}{\Delta t}\,\hat k \tag{6.1} 
+$$
+
+![Figura 5.1: Variación de la velocidad en una trayectoria curva.](vector:svg2_6_1)
+
+**Aceleración instantánea.** Es la aceleración de la partícula en un instante $t$ (o punto de la trayectoria). Se define como el límite de la aceleración media cuando el intervalo de tiempo tiende a cero:
+
+$$ 
+\vec a = \lim_{\Delta t\to 0} \frac{\Delta \vec v}{\Delta t} = \frac{d \vec v}{d t} = \frac{d^2 \vec r}{d t^2} \tag{6.2} 
+$$
+
+En la práctica, la aceleración **instantánea** es la magnitud de interés; por ello, salvo indicación en contra, cuando hablemos de aceleración nos referiremos a esta.
+
+### Componentes Cartesianas de la Aceleración
+
+Si conocemos la función vectorial velocidad $\vec v = \vec v(t)$, sus derivadas proporcionan las **componentes cartesianas de la aceleración**:
+
+$$ 
+\vec a = \frac{d \vec v}{d t} = \frac{d (v_x\,\hat\imath + v_y\,\hat\jmath + v_z\,\hat k)}{d t} = \frac{dv_x}{dt}\,\hat\imath + \frac{dv_y}{dt}\,\hat\jmath + \frac{dv_z}{dt}\,\hat k = a_x\,\hat\imath + a_y\,\hat\jmath + a_z\,\hat k \tag{6.3} 
+$$
+
+El **módulo de la aceleración** es:
+
+$$ 
+|\vec a| = \sqrt{a_x^{2}+a_y^{2}+a_z^{2}} \tag{6.4} 
+$$
+
+### Componentes Intrínsecas de la Aceleración
+
+En movimiento curvilíneo resulta útil describir $\vec a$ en un sistema ligado a la trayectoria. En cada punto de la trayectoria definimos:
+- **Eje tangente** (dirección de $\vec v$).
+- **Eje normal** (perpendicular al tangente, apuntando al centro de curvatura).
+
+Asociamos a cada eje los vectores unitarios **tangente** $\hat\tau$ y **normal** $\vec\eta$. Al descomponer la aceleración:
+
+$$ 
+\Delta \vec v = \Delta\vec v_{\tau} + \Delta\vec v_{\eta},\qquad \frac{\Delta \vec v}{\Delta t} = \frac{\Delta\vec v_{\tau}}{\Delta t} + \frac{\Delta\vec v_{\eta}}{\Delta t} \tag{6.5} 
+$$
+
+
+
+Y en el límite:
+
+$$ 
+\vec a = \lim_{\Delta t\to 0} \frac{\Delta \vec v}{\Delta t} = \vec a_{\tau} + \vec a_{\eta} = a_{\tau}\,\hat\tau + a_{\eta}\,\hat\eta \tag{6.6} 
+$$
+
+![Figura 6.2: Descomposición del incremento de velocidad en sus componentes tangencial y normal a la trayectoria.](vector:svg2_6_2)
+
+Partiendo de $\vec v = v\,\vec\tau$:
+
+$$ 
+\vec a = \frac{d \vec v}{d t} = \frac{d (v\,\hat\tau)}{d t} = \frac{d v}{d t}\,\hat\tau + v\,\frac{d \hat\tau}{d t} \tag{6.7} 
+$$
+
+Para un pequeño desplazamiento a lo largo de la trayectoria, el cambio de $\hat\tau$ es aproximadamente un giro de ángulo diferencial $d\theta$ sobre un arco de circunferencia de radio 1 (por ser $\hat\tau$ unitario), de modo que $|d\hat\tau| \approx d\theta$ y se da en la dirección normal a la trayectoria. 
+
+$$
+d\hat\tau = |d\hat\tau|\,\hat\eta \approx d\theta\,\hat\eta
+$$
+Si $ds$ es el incremento de longitud de arco y $r_c$ el **radio de curvatura**, se cumple:
+
+$$ 
+ds = r_c\,d\theta \;\Rightarrow\; \frac{|d\hat\tau|}{ds} = \frac{1}{r_c} \tag{6.8} 
+$$
+
+Así,
+
+$$ 
+\vec a = \frac{d v}{d t}\,\hat\tau + v\,\frac{|d\hat\tau|}{d t}\,\hat\eta = \frac{d v}{d t}\,\hat\tau + v\,\frac{|d\hat\tau|}{d s}\,\frac{d s}{d t}\,\hat\eta = \frac{d v}{d t}\,\hat\tau + \frac{v^{2}}{r_c}\,\hat\eta \tag{6.9} 
+$$
+
+Por tanto, las **coordenadas intrínsecas** quedan:
+
+- **Aceleración tangencial** $a_{\tau}$:
+$$ 
+a_{\tau} = \frac{d v}{d t} \tag{6.10} 
+$$
+
+- **Aceleración normal** $a_{\eta}$:
+$$ 
+a_{\eta} = \frac{v^{2}}{R} \tag{6.11} 
+$$
+
+La descomposición intrínseca proporciona una interpretación clara: $a_{\tau}$ controla el **cambio de rapidez**, mientras que $a_{\eta}$ controla el **cambio de dirección** del movimiento.
+
+[Volver al inicio del capítulo](#cinemática)
+
+## 7. Cinemática de algunos tipos de Movimiento
+
+Apliquemos los conceptos expuestos hasta ahora a algunos de los movimientos más importantes:
+- Movimiento Rectilíneo Uniforme (MRU)
+- Movimiento Rectilíneo Uniformemente Acelerado (MRUA)
+- Movimiento Circular Uniforme (MCU)
+- Movimiento Circular Uniformemente Acelerado (MCUA)
+
+### 7.1 Movimiento Rectilíneo Uniforme (MRU)
+
+Un movimiento es **rectilíneo y uniforme** cuando la **velocidad es constante**. Esto implica:
+- La velocidad es constante en dirección y sentido: la trayectoria es recta.
+- La velocidad es constante en módulo: se recorren espacios iguales en tiempos iguales.
+
+También podemos definirlo mediante la aceleración:
+
+$$ 
+a_{\tau} = \frac{dv}{dt} = 0 \;\Rightarrow\; v = \text{cte} 
+$$
+
+$$ 
+a_{\eta} = \frac{v^2}{R} = 0 \;\Rightarrow\; R = \infty \quad \text{(la trayectoria es una recta)} 
+$$
+
+Para deducir la ley del movimiento, partimos de la definición de velocidad instantánea:
+
+$$
+\vec v = \frac{d\vec r}{dt} \quad \Rightarrow \quad d\vec r = \vec v\, dt \tag{7.1}
+$$
+
+Integramos:
+$$ 
+\vec r(t) = \int \vec v\, dt = \vec v t + C \tag{7.2} 
+$$
+
+Esta ecuación debe cumplirse también para $t=0$:
+
+$$ 
+\left.\begin{matrix} 
+    \vec r = \vec v t + C \\
+    t = 0
+\end{matrix} \right\} \Rightarrow \vec r_0 = C \tag{7.3} 
+$$
+
+Por tanto, la **ecuación vectorial del MRU** es:
+
+$$ 
+\vec r(t) = \vec r_0 + \vec v\, t \tag{7.4} 
+$$
+
+![Figura 7.1: Trayectoria, velocidad y posición de un móvil en MRU.](vector:svg2_7_1)
 
 [Volver al inicio del capítulo](#cinemática)

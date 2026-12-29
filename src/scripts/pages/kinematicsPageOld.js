@@ -228,10 +228,12 @@ function renderKinematics1_5() {
     const svg = document.getElementById("svg1_5");
     if (!svg) return;
 
+    // Configure SVG
     svg.setAttribute("viewBox", "0 0 400 400");
     svg.setAttribute("width", "400");
     svg.setAttribute("height", "400");
 
+    // Create Euclidean space
     const space = new EuclideanSpace(svg, [0, 0, 0], 10);
     space.drawAxes();
 

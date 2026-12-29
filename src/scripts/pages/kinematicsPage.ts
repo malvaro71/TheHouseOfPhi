@@ -179,5 +179,159 @@ export const kinematicsDrawings = {
         // Draw and label arc length Δs
         plane.drawPath(arcPoints, "orange");
         plane.drawMath(arcPoints[Math.floor(arcPoints.length / 2)], "\\Delta s", { color: "orange", dx: 8, dy: -12 });
+    },
+
+    // ==============================================================================
+    // svg2.6.1 — Velocity change in a time interval
+    // ==============================================================================
+    "svg2_6_1": (svg: SVGElement) =>  {
+        
+        // Configure SVG
+        svg.setAttribute("viewBox", "0 0 400 400");
+        svg.setAttribute("width", "400");
+        svg.setAttribute("height", "400");
+
+        // Create Cartesian plane
+        const xMin = 0, xMax = 10, yMin = 2, yMax = 9.1;
+        const plane = new CartesianPlane(svg, xMin, xMax, yMin, yMax, 40);
+
+        // Function defining the trajectory: y = 5 + x - x²/15
+        function f(x: number): number {
+            return 5 + x - (x * x) / 15;
+        }
+
+        // Derivative: dy/dx = 1 - 2x/15
+        function df(x: number): number {
+            return 1 - 2 * x / 15;
+        }
+
+        // Generate points along the curve
+        const points: Point2D[] = generateFunctionPoints2D(f, 1, 8, 20);
+        plane.drawPath(points, "green");
+
+        // Reference center for drawing r1 and r2
+        const center: Point2D = [4.4, 2.5];
+
+        const r1: Point2D = [3, f(3)];
+        const r2: Point2D = [6, f(6)];
+        const v1: Point2D = [1, df(3)];
+        const v2: Point2D = [2, 2 * df(6)];
+
+        // Draw r1 and r2 from the center
+        plane.drawVector(center, math.subtract(r1, center), "r₁", { strokeColor: "blue" }, { corner: "righttop" });
+        plane.drawVector(center, math.subtract(r2, center), "r₂", { strokeColor: "blue" });
+
+        // Draw velocities
+        plane.drawVector(r1, v1, "v₁", { strokeColor: "brown" });
+        plane.drawVector(r1, v2, "v₂", { strokeColor: "brown" }, { corner: "righttop" });
+        plane.drawVector(r2, v2, "v₂", { strokeColor: "brown" }, { corner: "righttop" });
+
+        // Velocity variation Δv
+        const deltav: Point2D = math.subtract(v2, v1);
+        plane.drawVector(math.add(r1, v1), deltav, "Δv", { strokeColor: "green" }, { corner: "leftbottom" });        
+    },
+
+    // ==============================================================================
+    // svg2_6_2 — Decomposition of the velocity increment into tangential and normal components
+    // ==============================================================================
+    "svg2_6_2": (svg: SVGElement) => {
+
+        const plane = new CartesianPlane(svg, 0, 8, 3.5, 8.5, 48);
+        const trajectoryY = (x: number) => 6.6 - ((x - 3) ** 2) / 15;
+        const trajectory = generateFunctionPoints2D(trajectoryY, 0.8, 7.5, 30);
+        const point: Point2D = [3, trajectoryY(3)];
+        const tangentialIncrement: Point2D = [2.6, 0];
+        const normalIncrement: Point2D = [0, -1.8];
+        const componentTip: Point2D = math.add(point, tangentialIncrement) as Point2D;
+        const normalTip: Point2D = math.add(point, normalIncrement) as Point2D;
+        const incrementTip: Point2D = math.add(componentTip, normalIncrement) as Point2D;
+
+        plane.drawSegment([1.2, point[1]], [4.8, point[1]], { strokeColor: "gray", strokeDasharray: "5,5" });
+        plane.drawSegment([point[0], 4.1], [point[0], 8.2], { strokeColor: "gray", strokeDasharray: "5,5" });
+        plane.drawPath(trajectory, "green");
+        plane.drawPoint(point, "green");
+
+        plane.drawSegment(componentTip, incrementTip, { strokeColor: "gray", strokeDasharray: "5,5" });
+        plane.drawSegment(normalTip, incrementTip, { strokeColor: "gray", strokeDasharray: "5,5" });
+        plane.drawVectorB(point, tangentialIncrement, "",
+            { strokeColor: "blue", strokeWidth: 2 });
+        plane.drawVectorB(point, normalIncrement, "",
+            { strokeColor: "orange", strokeWidth: 2 });
+        plane.drawVectorB(point, math.subtract(incrementTip, point) as Point2D, "",
+            { strokeColor: "purple", strokeWidth: 2 });
+
+        plane.drawMath([4.3, 7.05], "\\Delta \\vec{v}_{\\tau}", { color: "blue", scale: 1.1 });
+        plane.drawMath([2.1, 5.7], "\\Delta \\vec{v}_{\\eta}", { color: "orange", scale: 1.1 });
+        plane.drawMath([4, 5.2], "\\Delta \\vec{v}", { color: "purple", scale: 1.1 });
+        plane.drawMath([1.3, 7.05], "\\hat{\\tau}", { color: "gray", scale: 1.1 });
+        plane.drawMath([3.25, 8.2], "\\hat{\\eta}", { color: "gray", scale: 1.1 });
+    },
+
+    // ==============================================================================
+    // svg2_7_1 — Uniform rectilinear motion in 3D
+    // ==============================================================================
+    "svg2_7_1": (svg: SVGElement) => {
+    
+        // Configure SVG
+        svg.setAttribute("viewBox", "0 0 400 400");
+        svg.setAttribute("width", "400");
+        svg.setAttribute("height", "400");
+    
+        // Create Euclidean space
+        const space = new EuclideanSpace(svg, [0, 0, 0], 10);
+        space.drawAxes();
+    
+        // Parametric motion: r(t) = r0 + v t
+        function r(t: number): Point3D {
+            const r0: Point3D = [-5, -5, 10];
+            const v: Point3D = [2, 5, -0.3];
+            return [
+                r0[0] + v[0] * t,
+                r0[1] + v[1] * t,
+                r0[2] + v[2] * t
+            ];
+        }
+    
+        // Generate points along the trajectory
+        const numberOfPoints: number = 10;
+        const t0: number = 0, tf: number = 7;
+        const step: number = (tf - t0) / (numberOfPoints - 1);
+    
+        const points: Point3D[] = [];
+        for (let i: number = 0; i < numberOfPoints; i++) {
+            points.push(r(t0 + i * step));
+        }
+    
+        // Displacement Δr = r(5) - r(3)
+        const r5: Point3D = r(5);
+        const r3: Point3D = r(3);
+        const deltar: Point3D = [
+            r5[0] - r3[0],
+            r5[1] - r3[1],
+            r5[2] - r3[2]
+        ];
+
+        // Draw trajectory
+        space.drawPath(points, "green");
+    
+        // Draw r(t₀), velocity vector, r(t₁), r(t₂), and Δr
+        space.drawVectorB([0, 0, 0], r(0), "\\vec{r}(t_0)", 
+            { strokeColor: "blue" }, 
+            { scale: 1.2, dx: -43, dy: -22 });
+        space.drawVectorB(r(0), [2, 5, -0.3], "\\vec{v}", 
+            { strokeColor: "blue" }, 
+            { scale: 1.4, dx: -2, dy: -25 });
+        space.drawVectorB([0, 0, 0], r(3), "\\vec{r}(t_1)", 
+            { strokeColor: "orange" }, 
+            { scale: 1.1, dx: -25, dy: -32 });
+        space.drawVectorB([0, 0, 0], r(5), "\\vec{r}(t_2)", 
+            { strokeColor: "orange" }, 
+            { scale: 1.1, dx: 0, dy: -32 });
+    
+        space.drawVectorB(r(3), deltar, "\\Delta \\vec{r}", 
+            { strokeColor: "orange" }, 
+            { scale: 1.1, dx: 0, dy: -18 });
+    
+        
     }
 };
