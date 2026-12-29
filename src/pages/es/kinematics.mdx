@@ -149,8 +149,6 @@ $$
 
 donde $\Delta x$, $\Delta y$ y $\Delta z$ indican cuánto ha cambiado cada coordenada en ese intervalo.
 
-![Figura 4.1: Mostrando la trayectoria de un móvil y su vector desplazamiento entre dos instantes t1 y t2 como la diferencia entre los vectores de posición de dichos instantes.](vector:svg2_4_1)
-
 ### Relación con la coordenada curvilínea
 
 En paralelo al vector desplazamiento $\Delta \vec r$, podemos expresar la variación neta de la **coordenada curvilínea** sobre la trayectoria entre esos mismos instantes $t_1$ y $t_2$ como:
@@ -163,6 +161,8 @@ A diferencia de $\Delta \vec r$, que es un vector que traza la línea recta desd
 - Su **signo** indica si el cambio neto de posición sobre el camino se ha producido en el sentido positivo elegido para la trayectoria ($\Delta s > 0$) o en el contrario ($\Delta s < 0$).
 - Su **valor absoluto**, $|\Delta s|$, coincide con la longitud del tramo de curva entre $\vec r(t_1)$ y $\vec r(t_2)$ **solo si no hay cambios de sentido** (es decir, no es equivalente a la distancia total recorrida $\ell$ si el móvil va y vuelve).
 
+![Figura 4.1: Mostrando la trayectoria de un móvil, su vector desplazamiento y la variación de la coordenada curvilínea entre dos instantes t1 y t2.](vector:svg2_4_1)
+
 Si retomamos la parametrización $\vec r(t) = \vec \rho(s(t))$ de la ecuación (3.1), el vector desplazamiento también puede escribirse como:
 
 $$
@@ -172,6 +172,7 @@ $$
 En la figura 5.1 observamos que el vector $\Delta \vec r$ se apoya en una **secante** a la trayectoria, mientras que $|\Delta s|$ es la longitud del tramo de curva entre ambos puntos (cuando no hay cambios de sentido). Por ello, en general se cumple $\|\Delta \vec r\| \le |\Delta s|$ (con igualdad únicamente si el tramo es rectilíneo y sin retrocesos).
 
 A modo de contraste con el ejemplo del coche de la sección 3, entre $t = 0$ y $t_2$ la variación neta de coordenada curvilínea es $\Delta s = 15 - 0 = 15\text{ km}$, frente a una distancia total recorrida de $\ell = 65\text{ km}$ (donde la cota $\|\Delta \vec r\| \le |\Delta s|$ ya no mide el recorrido acumulado con retroceso).
+
 
 [Volver al inicio del capítulo](#cinemática)
 
@@ -194,67 +195,78 @@ $$
 
 Es decir, mide cuán rápido cambia el vector de posición respecto al tiempo.
 
-![Figura 5.1: Vectores de posición  r(t1) y r(t2), vector desplazamiento Δr y vectores velocidad v(t1) y v(t2) de un móvil.](vector:svg2_5_1)
+![Figura 5.1: Vectores de posición  r(t1) y r(t2), vector desplazamiento Δr, variación de coordenada curvilínea Δs y vectores velocidad v(t1) y v(t2) de un móvil.](vector:svg2_5_1)
 
 ### Velocidad instantánea en coordenadas cartesianas
 En componentes cartesianas, la velocidad instantánea se escribe como:
 
 $$ 
-\vec v = \frac{d\vec r}{dt} = \frac{dx}{dt}\,\hat\imath + \frac{dy}{dt}\,\hat\jmath + \frac{dz}{dt}\,\hat k \tag{5.5} 
+\vec v = \frac{d\vec r}{dt} = \frac{dx}{dt}\,\hat\imath + \frac{dy}{dt}\,\hat\jmath + \frac{dz}{dt}\,\hat k \tag{5.3} 
 $$
 
 Es decir, derivando cada coordenada respecto al tiempo:
 
 $$ 
-\vec v = v_x\,\hat\imath + v_y\,\hat\jmath + v_z\,\hat k \tag{5.6} 
+\vec v = v_x\,\hat\imath + v_y\,\hat\jmath + v_z\,\hat k \tag{5.4} 
 $$
 
 Y su módulo es:
 
 $$ 
-v = |\vec v| = \sqrt{v_x^2 + v_y^2 + v_z^2} \tag{5.7} 
+v = |\vec v| = \sqrt{v_x^2 + v_y^2 + v_z^2} \tag{5.5} 
 $$
 
-### Velocidad instantánea referida a la coordenada curvilínea
+### Velocidad instantánea referida a la trayectoria
 Ya hemos visto que existe una relación entre la posición del móvil en función del tiempo $\vec r(t)$ y su posición sobre la trayectoria $\vec \rho(s)$ mediante la coordenada curvilínea $s(t)$.
 
 Partiendo de la definición de velocidad instantánea como límite de la velocidad media, podemos desarrollar la expresión (5.2) para obtener la velocidad instantánea en función de la coordenada curvilínea:
 
 $$ 
-\vec v = \lim_{\Delta t \to 0} \frac{\Delta \vec r}{\Delta t}= \lim_{\Delta t \to 0} \frac{\Delta \vec r}{\Delta s}\frac{\Delta s}{\Delta t} = \lim_{\Delta t \to 0} \frac{\Delta \vec r}{\Delta s} \lim_{\Delta t \to 0} \frac{\Delta s}{\Delta t} \tag{5.8}
+\vec v = \lim_{\Delta t \to 0} \frac{\Delta \vec r}{\Delta t}= \lim_{\Delta t \to 0} \frac{\Delta \vec r}{\Delta s}\frac{\Delta s}{\Delta t} = \lim_{\Delta t \to 0} \frac{\Delta \vec r}{\Delta s} \lim_{\Delta t \to 0} \frac{\Delta s}{\Delta t} \tag{5.6}
 $$
 
 Analicemos ahora estos dos límites. 
 
 Si suponemos que la trayectoria es continua y suave (sin cambios bruscos de dirección que muestren vértices), podemos considerar que para valores de $\Delta t$ suficientemente pequeños dicho tramo de trayectoria equivale a una trayectoria circular de radio $r_c$, al que llamaremos el radio de curvatura en ese tramo.
 
-
-
-Ahora, podemos hacer un cambio de parámetros y expresar la posición del móvil en función del ángulo $\theta$ que barre el radio de curvatura $r_c$, para este diminuto tramo de la trayectoria., de modo que $\Delta s = r_c\,\Delta \theta$. Entonces, aplicando lo expuesto en el anexo de geometría sobre la [longitud de cuerda](./geometry/#longitud-de-cuerda) y la [longitud de arco](./geometry/#longitud-de-arco):
+Ahora, podemos hacer un cambio de parámetros y expresar la posición del móvil en función del ángulo $\theta$ que barre el radio de curvatura $r_c$, para este diminuto tramo de la trayectoria, de modo que $\Delta s = r_c\,\Delta \theta$. Entonces, aplicando lo expuesto en el anexo de geometría sobre la [longitud de cuerda](./geometry/#longitud-de-cuerda) y la [longitud de arco](./geometry/#longitud-de-arco), tenemos que:
 
 $$
-|\Delta \vec r| = 2r_c \sin\left(\frac{\Delta \theta}{2}\right) \tag{4.7}
+|\Delta \vec r| = 2r_c \sin\left(\frac{\Delta \theta}{2}\right) \tag{5.7}
 $$
 
 $$
-\Delta s = \Delta \theta \cdot r_c \tag{4.5}
+\Delta s = \Delta \theta \cdot r_c \tag{5.8}
 $$
 
 Entonces, el módulo $\|\Delta \vec r\|$ es la longitud de la **cuerda** que une $\vec r(t_1)$ con $\vec r(t_2)$ y $|\Delta s|$ es la longitud del **arco** de circunferencia entre ambos puntos.
 Además, cuando $\Delta t \to 0$, tenemos también que $\Delta \theta \to 0$. 
 
-cuando $\Delta t$ es lo suficientemente pequeño el tramo puede aproximarse a primer orden por su tangente —y, a segundo orden, por un arco de circunferencia osculador—; al tomar $\Delta t \to 0$, la secante tiende a la **tangente** y la razón $\|\Delta \vec r\| / |\Delta s| \to 1$. De ahí que la velocidad instantánea sea **siempre tangente a la trayectoria**.
+Al tomar $\Delta t \to 0$, la cuerda o secante tiende a la **tangente** y el límite de la razón entre la longitud de la cuerda y la longitud del arco tiende a 1, ya que
 
+$$
+\lim_{\Delta t \to 0} \frac{|\Delta \vec r|}{|\Delta s|} = \lim_{\Delta \theta \to 0} \frac{2r_c \sin\left(\frac{\Delta \theta}{2}\right)}{r_c \Delta \theta} = \lim_{\Delta \theta \to 0} \frac{2\sin\left(\frac{\Delta \theta}{2}\right)}{\Delta \theta}
+$$
 
+Y como:
+$$
+\lim_{\Delta \theta \to 0} \sin\left(\frac{\Delta \theta}{2}\right) = \frac{\Delta \theta}{2}
+$$
 
+Tenemos que:
 
+$$
+\lim_{\Delta \theta \to 0} \frac{2\sin\left(\frac{\Delta \theta}{2}\right)}{\Delta \theta} = \lim_{\Delta \theta \to 0} \frac{2\left(\frac{\Delta \theta}{2}\right)}{\Delta \theta} = 1
+$$
 
-Como $s$ mide longitud de arco sobre la curva, $\frac{d\vec \rho}{ds}$ es un vector tangente unitario orientado en el sentido creciente de $s$. Por ello, el módulo de la velocidad instantánea es $v = \left|\frac{ds}{dt}\right|$. Si el móvil está en movimiento, el vector unitario tangente en el sentido de avance es $\hat \tau = \operatorname{sgn}\left(\frac{ds}{dt}\right)\frac{d\vec \rho}{ds}$, donde el signo de $\frac{ds}{dt}$ indica si $s$ crece o decrece.
+Por lo tanto $\lim_{\Delta t \to 0} \frac{\Delta \vec r}{\Delta s}$ en el punto de interés es un **vector unitario tangente a la trayectoria**. Dicho vector unitario tangente se denota como **$\hat \tau$** y apunta en el sentido de avance de la trayectoria.
+
+En cuanto al segundo límite $\lim_{\Delta t \to 0} \frac{\Delta s}{\Delta t}$, es una magnitud escalar que representa el valor numérico de la velocidad instantánea en el punto de interés. Se denota como **$v$** y se llama **rapidez o celeridad**. Es el módulo de la velocidad instantánea.
 
 De este modo:
 
 $$ 
-\vec v = v\,\hat \tau \tag{5.4} 
+\vec v = v\,\hat \tau \tag{5.9} 
 $$
 
 

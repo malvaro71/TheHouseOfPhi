@@ -406,6 +406,26 @@ export const geometryDrawings = {
     },
 
     // ---------------------------------------------------------
+    // A1_3_3 — Right triangle with legs a and b and hypotenuse c
+    // ---------------------------------------------------------
+    "svgA1_3_3": (svg: SVGElement) => {
+        const plane = new CartesianPlane(svg, -3, 15, -3, 12);
+        const A: Point2D = [0, 0];
+        const B: Point2D = [12, 0];
+        const C: Point2D = [0, 8];
+
+        plane.drawSegment(C, A, { strokeColor: "brown", strokeWidth: 2 });
+        plane.drawSegment(A, B, { strokeColor: "brown", strokeWidth: 2 });
+        plane.drawSegment(B, C, { strokeColor: "brown", strokeWidth: 2 });
+        plane.drawRightAngle(A, [12, 0], [0, 8], 1.2, { strokeColor: "green", strokeWidth: 1 });
+
+        plane.drawMath([0, 4], "\\text{a}", { color: "brown", scale: 1.4, dx: -18, dy: 0 });
+        plane.drawMath([6, 0], "\\text{b}", { color: "brown", scale: 1.4, dx: 0, dy: 18 });
+        plane.drawMath([6, 4], "\\text{c}", { color: "brown", scale: 1.4, dx: 5, dy: -8 });
+        plane.drawMath([1.7, 1.7], "\\text{90}^{\\circ}", { color: "green", scale: 1.1, dx: 0, dy: 0 });
+    },
+
+    // ---------------------------------------------------------
     // A1_4_1 — Circle: center, radius, diameter, chord
     // ---------------------------------------------------------
     "svgA1_4_1": (svg: SVGElement) => {

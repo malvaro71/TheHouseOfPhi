@@ -65,7 +65,7 @@ export const kinematicsDrawings = {
     },
 
     // ==============================================================================
-    // svg2_4_1 — Trajectory r(t) and displacement vector Δr
+    // svg2_4_1 — Trajectory r(t), displacement vector Δr and arc length Δs
     // ==============================================================================
     "svg2_4_1": (svg: SVGElement) => {
         // Configure SVG
@@ -103,8 +103,9 @@ export const kinematicsDrawings = {
         // Draw the trajectory
         space.drawPath(points, "green");
 
-        // Draw Δs
+        // Draw and label Δs
         space.drawPath(arcPoints, "orange");
+        space.drawMath(r((t1 + t2) / 2), "\\Delta s", { color: "orange", dx: 8, dy: -12 });
     
         // Displacement vector Δr = r(t2) - r(t1)
         const deltar = math.subtract(r(t2), r(t1));
@@ -119,7 +120,6 @@ export const kinematicsDrawings = {
         space.drawVectorB(r(t1), deltar, "\\Delta \\vec{r}",
             { strokeColor: "green" }, 
             { scale: 1, color: "green", dx: -22, dy: 2 });
-        space.drawMath(r((t1 + t2) / 2), "\\Delta s", { color: "orange", dx: 8, dy: -12 });
     },
 
     // ==============================================================================
@@ -146,6 +146,9 @@ export const kinematicsDrawings = {
     
         // Generate points along the curve
         const points: Point2D[] = generateFunctionPoints2D(f, 1, 8, 20);
+
+        // Generate points along Δs
+        const arcPoints = generateFunctionPoints2D(f, 3, 7, 15);
     
         // Key positions and velocities
         const r1: Point2D = [3, f(3)];
@@ -153,6 +156,9 @@ export const kinematicsDrawings = {
         const v1: Point2D = [1, df(3)];
         const v2: Point2D = [1, df(7)];
         const deltar: Point2D = math.subtract(r2, r1);
+
+        // Draw trajectory
+        plane.drawPath(points, "green");
     
         // Draw vectors r1, r2, Δr, v1, v2
         plane.drawVectorB([0, 0], r1, "\\vec{r}(t_1)", 
@@ -169,7 +175,9 @@ export const kinematicsDrawings = {
         plane.drawVectorB(r2, v2, "\\vec{v}(t_2)", 
             { strokeColor: "brown", strokeWidth: 2 }, 
             { scale: 1, color: "brown", dx: -35, dy: -2 });
-        // Draw trajectory
-        plane.drawPath(points, "green");
+
+        // Draw and label arc length Δs
+        plane.drawPath(arcPoints, "orange");
+        plane.drawMath(arcPoints[Math.floor(arcPoints.length / 2)], "\\Delta s", { color: "orange", dx: 8, dy: -12 });
     }
 };
