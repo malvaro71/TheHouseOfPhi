@@ -443,7 +443,7 @@ $$
 
 Como estamos estudiando un MRU, $\Delta v = v$ es constante, tenemos que $v =\tan(\theta)$.
 
-### Tabla 6.1: Resumen de ecuaciones del MRU
+### Tabla 7.1: Resumen de ecuaciones del MRU
 
 | Magnitud | Ecuación |
 |----------|----------|
@@ -455,7 +455,7 @@ Como estamos estudiando un MRU, $\Delta v = v$ es constante, tenemos que $v =\ta
 
 [Volver al inicio del capítulo](#cinemática)
 
-### 6.2 Movimiento Rectilíneo Uniformemente Acelerado (MRUA)
+### 7.2 Movimiento Rectilíneo Uniformemente Acelerado (MRUA)
 
 Se llama **rectilíneo y uniformemente acelerado (MRUA)** a aquel movimiento que **no** tiene aceleración normal y cuya **aceleración tangencial es constante**.
 
@@ -467,7 +467,7 @@ $$
 
 Y así podemos centrarnos en estudiar s(t), donde todas las magnitudes serán **escalares**.
 
-#### Ecuación de la velocidad
+#### Ecuación de la celeridad
 Partiendo de la definición de aceleración tangencial e **integrando**:
 
 $$ 
@@ -480,14 +480,14 @@ $$
 \left.\begin{matrix} v(t) = a t + C \\ t=0 \end{matrix}\right\} \;\Rightarrow\; v_0 = C \tag{6.11} 
 $$
 
-Por tanto, la ecuación para la velocidad en cualquier instante es:
+Por tanto, la ecuación para la celeridad en cualquier instante es:
 
 $$ 
 v(t) = v_0 + a t \tag{6.12} 
 $$
 
 #### Ecuación de la posición
-Desde la definición de velocidad e integrando:
+Desde la definición de celeridad e integrando:
 
 $$ 
 v = \frac{ds}{dt} \;\Rightarrow\; ds = v\,dt \;\Rightarrow\; s(t) = \int v\,dt = \int (v_0 + a t)\,dt \\ = \int v_0\,dt + \int a t\,dt = v_0 t + \frac{1}{2} a t^2 + C \tag{6.13} 
@@ -500,12 +500,119 @@ s(t) = s_0 + v_0 t + \tfrac{1}{2} a t^2 \tag{6.14}
 $$
 
 #### Interpretación gráfica (diagrama s–t)
-En un diagrama $s$–$t$, la función $s=f(t)$ del MRUA es una **parábola** cuya ordenada en el origen es $s_0$. La **velocidad instantánea** en $t_1$ corresponde a la pendiente de la recta tangente a la curva (derivada $ds/dt$) en en el punto $P(t_1,s(t_1))$.
+En un diagrama $s$–$t$, la función $s=f(t)$ del MRUA es una **parábola** cuya ordenada en el origen es $s_0$. La **celeridad instantánea** en $t_1$ corresponde a la pendiente de la recta tangente a la curva (derivada $ds/dt$) en en el punto $P(t_1,s(t_1))$.
 
-![Figura 7.4: diagrama s-t del MRUA con la tangente en el punto P, el ángulo θ y la velocidad instantánea.](vector:svg2_7_4)
+![Figura 7.4: diagrama s-t del MRUA con la tangente en el punto P, el ángulo θ y la celeridad instantánea.](vector:svg2_7_4)
 
 $$
 v(t_1) = \frac{ds}{dt} = \tan\theta(t_1) \tag{6.15}
+$$
+
+### Tabla 1.2: Resumen de ecuaciones del MRUA
+
+| Magnitud | Ecuación |
+|---|---|
+| **Aceleración** | $ a = \text{cte} $ |
+| **Celeridad** | $ v(t) = v_0 + a t $ |
+| **Posición** | $ s(t) = s_0 + v_0 t + \tfrac{1}{2} a t^2 $ |
+
+[Volver al inicio del capítulo](#cinemática)
+
+### 7.3 Movimiento Circular Uniforme (MCU)
+
+El **Movimiento Circular Uniforme (MCU)** describe el movimiento de un objeto que se desplaza en una trayectoria circular con **celeridad constante**. Para hallar la ecuación que define su posición en cualquier instante, comenzamos analizando las características de su aceleración.
+
+---
+
+### Las Aceleraciones en el MCU
+
+La aceleración de un móvil puede descomponerse en dos componentes intrínsecas: la **aceleración tangencial** $a_t$ y la **aceleración normal o centrípeta** $a_n$.
+
+- **Aceleración tangencial $a_t$:** actúa en la dirección del movimiento y cambia la *magnitud* de la velocidad. Como en el MCU la rapidez es constante, **la aceleración tangencial es nula**:
+  
+$$ 
+a_t = 0 \tag{6.16} 
+$$
+
+- **Aceleración normal o centrípeta $a_n$:** actúa perpendicularmente a la velocidad y apunta hacia el centro de la trayectoria. Es responsable del *cambio en la dirección* de la velocidad. En el MCU:
+
+  $$ 
+  a_n = \frac{v^2}{R} \tag{6.17} 
+  $$
+
+  Dado que $v$ y $R$ son constantes, **la aceleración centrípeta también lo es**.
+
+---
+
+### La Posición del Móvil: Coordenadas Polares y Radián
+
+El sistema de **coordenadas polares** $(r, \theta)$ es el más adecuado para describir un movimiento circular.
+
+- **Radio $r$:** Para una circunferencia centrada en el origen, el radio es constante: $r = R$.
+- **Ángulo $\theta$:** Representa la posición angular respecto del eje $x$. Se mide en **radianes**.
+
+**Radián:** un radián es el ángulo que subtiende un arco de longitud igual al radio. Si el arco mide $s$:
+
+$$ 
+\theta = \frac{s}{R} \tag{6.18} 
+$$
+
+Para un cambio infinitesimal:
+
+$$ 
+ds = R \, d\theta \tag{6.19} 
+$$
+
+Esta relación vincula la longitud recorrida con el cambio angular.
+
+---
+
+### La Velocidad Angular $\omega$ como Constante del MCU
+
+Como la aceleración tangencial es nula, la rapidez lineal $v$ es constante:
+
+$$ 
+v = \frac{ds}{dt} = \frac{R \, d\theta}{dt} = R \frac{d\theta}{dt} \tag{6.20} 
+$$
+
+La derivada $d\theta/dt$ es la **velocidad angular**:
+
+$$ 
+v = \omega R \tag{6.21} 
+$$
+
+Como $v$ y $R$ son constantes en el MCU, se deduce que **$\omega$ también es constante**.
+
+---
+
+### Ecuación de Movimiento para la Posición Angular
+
+Dado que:
+
+$$ 
+\omega = \frac{d\theta}{dt} \tag{6.22} 
+$$
+
+y $\omega$ es constante, podemos integrar:
+
+$$ 
+d\theta = \omega \, dt \tag{6.23} 
+$$
+
+Integrando entre $t=0$ y $t=t$, y $\theta(0)=\theta_0$:
+
+$$ 
+\int_{\theta_0}^{\theta(t)} d\theta = \int_0^t \omega \, dt \tag{6.24} 
+$$
+
+$$ 
+\theta(t) - \theta_0 = \omega t \tag{6.25} 
+$$
+
+Por tanto, la **posición angular** en cualquier instante es:
+
+$$ 
+\theta(t) = \omega t + \theta_0 \tag{6.26} 
 $$
 
 [Volver al inicio del capítulo](#cinemática)
