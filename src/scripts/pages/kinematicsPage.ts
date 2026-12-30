@@ -462,5 +462,61 @@ export const kinematicsDrawings = {
             { color: "blue", scale: 1.1, dx: 8, dy: 0 });
         plane.drawMath([t1 - 1.5, s0 + 1.2], "\\displaystyle \\Delta v=\\frac{\\Delta s}{\\Delta t}",
             { color: "blue", scale: 1.15, dx: -40, dy: -30 });
+    },
+
+    // ==========================================================================
+    // svg2_7_4 — s-t graph for uniformly accelerated rectilinear motion
+    // ==========================================================================
+    "svg2_7_4": (svg: SVGElement) => {
+        const plane = new CartesianPlane(svg, -2, 7, -1, 11, 35);
+        plane.drawAxes("\\text{s}", "\\text{t}", "O");
+
+        const s0 = 1.5;
+        const v0 = 0.35;
+        const acceleration = 0.2;
+        // The instantaneous velocity is the derivative of the MRUA position function.
+        const positionAt = (t: number): number =>
+            s0 + v0 * t + 0.5 * acceleration * t * t;
+        const velocityAt = (t: number): number => v0 + acceleration * t;
+
+        const t1 = 4;
+        const s1 = positionAt(t1);
+        const point: Point2D = [t1, s1];
+        // Use the derivative at t1 to define the tangent line through P(t1, s1).
+        const tangentStartTime = 2;
+        const tangentEndTime = 6.4;
+        const tangentStart: Point2D = [
+            tangentStartTime,
+            s1 + velocityAt(t1) * (tangentStartTime - t1)
+        ];
+        const tangentEnd: Point2D = [
+            tangentEndTime,
+            s1 + velocityAt(t1) * (tangentEndTime - t1)
+        ];
+        const graphPoints: Point2D[] = generateFunctionPoints2D(positionAt, 0, 6, 40);
+
+        // Plot the trajectory, coordinate projections, tangent, and horizontal reference.
+        plane.drawPath(graphPoints, "orange");
+        plane.drawSegment(point, [t1, 0],
+            { strokeColor: "gray", strokeDasharray: "5,5", strokeWidth: 1 });
+        plane.drawSegment(point, [0, s1],
+            { strokeColor: "gray", strokeDasharray: "5,5", strokeWidth: 1 });
+        plane.drawSegment(tangentStart, tangentEnd,
+            { strokeColor: "green", strokeWidth: 2 });
+        plane.drawSegment(point, [6.5, s1],
+            { strokeColor: "gray", strokeWidth: 1.5 });
+
+        // Show the point coordinates and the angle whose tangent gives the local slope.
+        plane.drawPoint(point, "orange");
+        plane.drawMath(point, "P(t_1,s(t_1))",
+            { color: "orange", scale: 1.1, dx: 8, dy: 17 });
+        plane.drawMath([t1, -0.1], "t_1",
+            { color: "orange", scale: 1.1, dx: -10, dy: 2 });
+        plane.drawMath([-0.15, s1], "s(t_1)",
+            { color: "orange", scale: 1.1, dx: -38, dy: -9 });
+
+        plane.drawAngle(point, [1, 0], [1, velocityAt(t1)], 0.8, "\\theta (t_1)",
+            { strokeColor: "green" },
+            { color: "green", scale: 1.2, dx: -5, dy: -10 });
     }
 };
