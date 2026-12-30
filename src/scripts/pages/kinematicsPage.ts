@@ -268,7 +268,7 @@ export const kinematicsDrawings = {
     },
 
     // ==============================================================================
-    // svg2_7_1 — Uniform rectilinear motion in 3D
+    // svg2_7_1 — Uniform rectilinear motion in 3D, cartesian coordinates, displacement vector Δr and velocity vector v
     // ==============================================================================
     "svg2_7_1": (svg: SVGElement) => {
     
@@ -333,5 +333,134 @@ export const kinematicsDrawings = {
             { scale: 1.1, dx: 0, dy: -18 });
     
         
+    },
+    // ==============================================================================
+    // svg2_7_2 — Uniform rectilinear motion in 3D, parametric coordinates, arc length Δs and celeriry v.
+    // ==============================================================================
+    "svg2_7_2": (svg: SVGElement) => {
+    
+        // Configure SVG
+        svg.setAttribute("viewBox", "0 0 400 400");
+        svg.setAttribute("width", "400");
+        svg.setAttribute("height", "400");
+    
+        // Create Euclidean space
+        const space = new EuclideanSpace(svg, [0, 0, 0], 10);
+        space.drawAxes();
+    
+        // Parametric motion: r(t) = r0 + v t
+        function r(t: number): Point3D {
+            const r0: Point3D = [-5, -5, 10];
+            const v: Point3D = [2, 5, -0.3];
+            return [
+                r0[0] + v[0] * t,
+                r0[1] + v[1] * t,
+                r0[2] + v[2] * t
+            ];
+        }
+    
+        // Generate points along the trajectory
+        const numberOfPoints: number = 10;
+        const t0: number = 0, tf: number = 7;
+        const step: number = (tf - t0) / (numberOfPoints - 1);
+    
+        const points: Point3D[] = [];
+        for (let i: number = 0; i < numberOfPoints; i++) {
+            points.push(r(t0 + i * step));
+        }
+    
+        // Midpoint for labeling Δs
+        const r0: Point3D = r(0);
+        const r3: Point3D = r(3);
+        const midpoint: Point3D = [
+            (r0[0] + r3[0]) / 2,
+            (r0[1] + r3[1]) / 2,
+            (r0[2] + r3[2]) / 2
+        ];
+
+        // Draw trajectory
+        space.drawPath(points, "green");
+    
+        // Draw r₀=rho(s₀)
+        space.drawVectorB([0, 0, 0], r0, "\\vec{r}(t_0)=\\vec{\\rho}(s_0)", 
+            { strokeColor: "blue" }, 
+            { scale: 1, dx: -93, dy: -22 });
+            
+        // Draw r(t₁)=rho(s₁)
+        space.drawVectorB([0, 0, 0], r3, "\\vec{r}(t_1)=\\vec{\\rho}(s_1)", 
+            { strokeColor: "orange" }, 
+            { scale: 1.1, dx: 0, dy: 2 });
+
+        // Draw and label s(t1) = s₀ + v*t₁
+        space.drawSegment(r0, r3, 
+            { strokeColor: "orange" });
+        space.drawMath(midpoint, "s(t_1)=s_0+v t_1", { color: "orange", scale: 1.2, dx: 0, dy: -17 }); 
+
+        // Draw velocity vector v*tau
+        space.drawVectorB(r0, [2, 5, -0.3], "\\vec{v}=v\\hat{\\tau}", 
+            { strokeColor: "blue" }, 
+            { scale: 1.4, dx: -2, dy: -25 });      
+    },
+
+    // ==============================================================================
+    // svg2_7_3 — s-t graph for uniform rectilinear motion
+    // ==============================================================================
+    "svg2_7_3": (svg: SVGElement) => {
+
+        // Configure SVG
+        svg.setAttribute("viewBox", "0 0 280 420");
+        svg.setAttribute("width", "280");
+        svg.setAttribute("height", "420");
+
+        // Create the s-t Cartesian plane
+        const plane = new CartesianPlane(svg, -1, 7, -1, 11, 35);
+        plane.drawAxes("\\text{s}", "\\text{t}", "O");
+
+        const s0: number = 2;
+        const v: number = 1.2;
+        const t1: number = 5;
+        const s1: number = s0 + v * t1;
+
+        const initialPoint: Point2D = [0, s0];
+        const finalPoint: Point2D = [t1, s1];
+        const graphPoints: Point2D[] = generateFunctionPoints2D(
+            (t: number) => s0 + v * t, 0, t1, 30);
+
+        // Draw s(t) = s₀ + vt
+        plane.drawPath(graphPoints, "orange");
+        plane.drawPoint(initialPoint, "orange");
+        plane.drawPoint(finalPoint, "orange");
+
+        // Mark t₀, t₁, s₀ and s(t₁)
+        plane.drawSegment(initialPoint, [0, 0],
+            { strokeColor: "gray", strokeDasharray: "5,5" });
+        plane.drawSegment(finalPoint, [t1, 0],
+            { strokeColor: "gray", strokeDasharray: "5,5" });
+        plane.drawSegment([0, s1], finalPoint,
+            { strokeColor: "gray", strokeDasharray: "5,5" });
+
+        plane.drawMath([-0.15, s0], "s_0",
+            { color: "orange", scale: 1.1, dx: -28, dy: -5 });
+        plane.drawMath([t1, s1], "s(t_1)=s_0+vt_1",
+            { color: "orange", scale: 1.1, dx: -58, dy: -25 });
+        plane.drawMath([t1, -0.1], "t_1",
+            { color: "brown", scale: 1.1, dx: 0, dy: 8 });
+
+        // Show the constant slope Δs/Δt = v
+        const basePoint: Point2D = [0, s0];
+        const incrementPoint: Point2D = [t1, s0];
+        plane.drawSegment(basePoint, incrementPoint,
+            { strokeColor: "blue" });
+        plane.drawSegment(incrementPoint, finalPoint,
+            { strokeColor: "blue" });
+        plane.drawAngle(initialPoint, [1, 0], [t1, s1 - s0], 1.2, "\\alpha", 
+            { strokeColor: "green" }, 
+            { color: "green", scale: 1.2, dx: -10, dy: -5 });
+        plane.drawMath([t1 / 2, s0], "\\Delta t",
+            { color: "blue", scale: 1.1, dx: 0, dy: 10 });
+        plane.drawMath([t1, (s0 + s1) / 2], "\\Delta s",
+            { color: "blue", scale: 1.1, dx: 8, dy: 0 });
+        plane.drawMath([t1 - 1.5, s0 + 1.2], "\\displaystyle \\Delta v=\\frac{\\Delta s}{\\Delta t}",
+            { color: "blue", scale: 1.15, dx: -40, dy: -30 });
     }
 };

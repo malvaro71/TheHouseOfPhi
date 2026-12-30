@@ -428,4 +428,77 @@ $$
 $$
 donde $\vec r_0=\vec\rho(s_0)$ y $\vec v=v\hat \tau$.
 
+![Figura 7.2: trayectoria parametrizada respecto de la coordenada curvilínea en el MRU.](vector:svg2_7_2)
+
+De este modo, separamos la descripción del movimiento en dos partes: la **trayectoria**, que es fija y se describe mediante $\vec\rho(s)$, y el **avance a lo largo de ella**, que se describe mediante $s(t)$. Esto nos permite estudiar el MRU dejando aparte la trayectoria y centrándonos en la celeridad y el sentido del movimiento.
+
+Para estudiar el comportamiento de $s(t)$, es útil representar el movimiento mediante el **diagrama s–t**, representación gráfica de la función $s(t)$. En MRU, con $s(t) = s_0 + vt$, el diagrama es una recta cuya pendiente es la celeridad.
+
+![Figura 7.3: diagrama s-t del movimiento rectilíneo uniforme.](vector:svg2_7_3)
+
+Si en la figura 7.3 elegimos un sistema de coordenadas donde la distancia de $(s_0, 0)$ a $(s(t_1), t_1)$ sea uno, podemos expresar la el incremento de celeridad $\Delta v$ como:
+
+$$
+\Delta v = \frac{\Delta s}{\Delta t} = \frac{1 \cdot \sin(\theta)}{1 \cdot \cos(\theta)} = \tan(\theta) \tag{7.5}
+$$
+
+Como estamos estudiando un MRU, $\Delta v = v$ es constante, tenemos que $v =\tan(\theta)$.
+
+### Tabla 6.1: Resumen de ecuaciones del MRU
+
+| Magnitud | Ecuación |
+|----------|----------|
+| **Vector de posición** | $ \vec r(t) = \vec r_0 + \vec v t $ |
+| **Coordenada curvilínea** | $ s(t) = s_0 + vt $ |
+| **Celeridad** | $ v = \text{cte} $ |
+| **Desplazamiento** | $ \Delta s = v\Delta t $ |
+| **Diagrama s–t** | Pendiente $v=\frac{\Delta s}{\Delta t}=\tan(\theta)$. Recta: $ s = s_0 + vt $ |
+
+[Volver al inicio del capítulo](#cinemática)
+
+### 6.2 Movimiento Rectilíneo Uniformemente Acelerado (MRUA)
+
+Se llama **rectilíneo y uniformemente acelerado (MRUA)** a aquel movimiento que **no** tiene aceleración normal y cuya **aceleración tangencial es constante**.
+
+Al no existir aceleración normal, la trayectoria es una **línea recta**. Si realizamos una parametrización igual que en el MRU, podemos centrarnos en estudiar s(t), donde todas las magnitudes serán **escalares**.
+
+#### Ecuación de la velocidad
+Partiendo de la definición de aceleración tangencial e **integrando**:
+
+$$ 
+a = \frac{dv}{dt} \;\Rightarrow\; dv = a\,dt \;\Rightarrow\; v(t) = \int a\,dt = a\int dt = a t + C \tag{6.10} 
+$$
+
+Imponiendo la condición inicial $t=0$:
+
+$$ 
+\left.\begin{matrix} v(t) = a t + C \\ t=0 \end{matrix}\right\} \;\Rightarrow\; v_0 = C \tag{6.11} 
+$$
+
+Por tanto, la ecuación para la velocidad en cualquier instante es:
+
+$$ 
+v(t) = v_0 + a t \tag{6.12} 
+$$
+
+#### Ecuación de la posición
+Desde la definición de velocidad e integrando:
+
+$$ 
+v = \frac{dx}{dt} \;\Rightarrow\; dx = v\,dt \;\Rightarrow\; x(t) = \int v\,dt = \int (v_0 + a t)\,dt \\ = \int v_0\,dt + \int a t\,dt = v_0 t + \frac{1}{2} a t^2 + C \tag{6.13} 
+$$
+
+Para $t=0$, la constante es la **posición inicial** $C=x_0$. Así, la **ecuación escalar del MRUA** queda:
+
+$$ 
+x(t) = x_0 + v_0 t + \tfrac{1}{2} a t^2 \tag{6.14} 
+$$
+
+#### Interpretación gráfica (diagrama x–t)
+En un diagrama $x$–$t$, la función $x=f(t)$ del MRUA es una **parábola** cuya ordenada en el origen es $x_0$. La **velocidad instantánea** en cada punto corresponde a la **pendiente** de la recta tangente a la curva (derivada $dx/dt$).
+
+$$ 
+\tan\alpha = \frac{dx}{dt} = v_{\text{instantánea}} \tag{6.15} 
+$$
+
 [Volver al inicio del capítulo](#cinemática)
